@@ -3,16 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Enchant Dentistry &amp; Aesthetics — Sanjaynagar, Bengaluru</title>
-  <meta name="description" content="Smile design and facial aesthetics in Sanjaynagar, Bengaluru — gentle dentistry with an eye for beauty.">
-  <meta name="theme-color" content="#F7E8EC">
+  <title>Enchant Dentistry &amp; Aesthetics — Smile Design &amp; Facial Aesthetics in Sanjaynagar, Bengaluru</title>
+  <meta name="description" content="Smile design and facial aesthetics in Sanjaynagar, Bengaluru — gentle, doctor-led dentistry and aesthetic treatments by Dr. Sanjana B S.">
 
-  <!-- Fonts: Archivo (700/800 with variable width) + Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..100,700..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Verified clinic structured data (only verified facts, no invented hours or street address) -->
+  <!-- Local structured facts only (no invented hours or address) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -23,55 +17,95 @@
     "email": "enchantdentistryaesthetics@gmail.com",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "Sanjaynagar, Bengaluru",
+      "addressLocality": "Sanjaynagar",
+      "addressRegion": "Bengaluru",
       "addressCountry": "IN"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Dr. Sanjana B S",
+      "jobTitle": "Founder, Enchant Dentistry & Aesthetics"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "ratingCount": "73"
     }
   }
   </script>
 
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS — Enchant Palette & Typography Scale
+       1. LOCAL FONTS (strictly local TTF files, zero external CDNs)
        ========================================================================== */
-    :root {
-      --bg-blush: #F7E8EC;
-      --bg-blush-soft: #FBF4F6;
-      --bg-desktop: #F2DDE3;
-      --surface-white: #FFFFFF;
-      --ink: #2A2226;
-      --ink-muted: #605057;
-      --ink-soft: #7D6A72;
-      --rose: #C4687A;
-      --rose-deep: #A74E61;
-      --rose-tint: rgba(196, 104, 122, 0.12);
-
-      --font-display: 'Archivo', 'Arial Narrow', sans-serif;
-      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-
-      --radius-pill: 999px;
-      --radius-card: 28px;
-      --radius-media: 20px;
-
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-      --col-max: 480px;
+    @font-face {
+      font-family: 'Archivo';
+      src: url('fonts/Archivo.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
     }
 
-    *, *::before, *::after {
+    @font-face {
+      font-family: 'Instrument Serif';
+      src: url('fonts/InstrumentSerif-Italic.ttf') format('truetype');
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('fonts/PlusJakartaSans.ttf') format('truetype');
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* ==========================================================================
+       2. DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --blush: #F7E8EC;
+      --white: #FFFFFF;
+      --ink: #2A2226;
+      --ink-70: rgba(42, 34, 38, 0.70);
+      --ink-55: rgba(42, 34, 38, 0.55);
+      --rose: #C4687A;
+      --rose-dark-ui: #D97A8D;
+      --plum: #2A1620;
+      --rose-tint: #F3D9E0;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-press: cubic-bezier(0.25, 1, 0.5, 1);
+
+      --btn-shadow: 0 12px 28px rgba(42, 22, 32, 0.18);
+      --card-shadow: 0 24px 52px rgba(42, 22, 32, 0.14);
+      --container-max: 520px;
+    }
+
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     html {
-      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--blush);
+      /* clip keeps sticky/pinning intact while preventing horizontal overflow */
+      overflow-x: clip;
       -webkit-text-size-adjust: 100%;
     }
 
     body {
-      margin: 0;
-      font-family: var(--font-body);
-      color: var(--ink);
-      background: linear-gradient(180deg, var(--bg-desktop) 0%, var(--bg-blush) 45%, #F9EFF2 100%);
-      min-height: 100svh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
       line-height: 1.5;
+      color: var(--ink);
+      background-color: var(--blush);
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
@@ -80,7 +114,6 @@
     img {
       display: block;
       max-width: 100%;
-      height: auto;
     }
 
     a {
@@ -88,374 +121,438 @@
       text-decoration: none;
     }
 
-    h1, h2, h3, p {
-      margin: 0;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--rose-deep);
-      outline-offset: 3px;
-    }
-
-    /* Centered phone-first column on all viewports (390px design canvas, max 480px desktop) */
-    .phone-shell {
-      width: 100%;
-      max-width: var(--col-max);
-      margin: 0 auto;
-      background: linear-gradient(180deg, var(--bg-blush) 0%, var(--surface-white) 24%, var(--bg-blush-soft) 62%, var(--bg-blush) 100%);
-      position: relative;
-      box-shadow: 0 24px 70px rgba(82, 40, 54, 0.08);
-      overflow-x: clip;
-    }
-
-    /* ==========================================================================
-       2. HOUSE GLASS STANDARD — Solid-rod curved form, long soft top specular
-          streak, clear bright body, thickness shading at base, NO flat outlines.
-       ========================================================================== */
-    .glass-rod {
-      position: relative;
-      overflow: hidden;
-      border: none;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.70) 0%,
-        rgba(255, 250, 252, 0.44) 48%,
-        rgba(247, 232, 236, 0.56) 100%
-      );
-      backdrop-filter: blur(12px) saturate(1.55) brightness(1.03);
-      -webkit-backdrop-filter: blur(12px) saturate(1.55) brightness(1.03);
-      box-shadow:
-        inset 0 2px 3px rgba(255, 255, 255, 0.94),
-        inset 0 10px 18px rgba(255, 255, 255, 0.34),
-        inset 0 -9px 16px rgba(138, 72, 92, 0.13),
-        0 12px 28px rgba(74, 34, 48, 0.08),
-        0 2px 6px rgba(74, 34, 48, 0.04);
-    }
-
-    /* Long soft specular streak riding along the top curve of the rod/card */
-    .glass-rod::before {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 14px;
-      right: 14px;
-      height: 12px;
-      border-radius: 999px;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(255, 255, 255, 0.16) 65%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* Subtle base thickness caustic shade inside the lower curve */
-    .glass-rod::after {
-      content: "";
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 0;
-      height: 14px;
-      border-radius: 999px;
-      background: linear-gradient(
-        180deg,
-        rgba(146, 80, 98, 0) 0%,
-        rgba(146, 80, 98, 0.10) 100%
-      );
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .glass-rod > * {
-      position: relative;
-      z-index: 3;
-    }
-
-    /* Tactile glass buttons & interactive tap states */
-    .tappable {
-      transition: transform 180ms var(--ease-out), box-shadow 220ms var(--ease-out), background-color 220ms var(--ease-out);
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .tappable:active {
-      transform: scale(0.98);
-    }
-
-    @media (hover: hover) {
-      .tappable:hover {
-        transform: translateY(-1px);
-        box-shadow:
-          inset 0 2px 4px rgba(255, 255, 255, 0.96),
-          inset 0 12px 20px rgba(255, 255, 255, 0.42),
-          inset 0 -9px 16px rgba(138, 72, 92, 0.15),
-          0 16px 32px rgba(74, 34, 48, 0.12);
-      }
-      .tappable:active {
-        transform: scale(0.98);
-      }
-    }
-
-    .glass-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 12px 20px;
-      border-radius: var(--radius-pill);
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--ink);
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
       cursor: pointer;
     }
 
-    .glass-btn--primary {
-      background: linear-gradient(
-        180deg,
-        rgba(214, 126, 144, 0.88) 0%,
-        rgba(196, 104, 122, 0.92) 56%,
-        rgba(167, 78, 97, 0.96) 100%
-      );
-      color: #FFFFFF;
-      box-shadow:
-        inset 0 2px 3px rgba(255, 240, 244, 0.68),
-        inset 0 -8px 14px rgba(96, 28, 44, 0.24),
-        0 12px 26px rgba(167, 78, 97, 0.26);
+    :focus-visible {
+      outline: 2px solid var(--rose);
+      outline-offset: 2px;
     }
 
-    .glass-btn--primary::before {
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.46) 0%,
-        rgba(255, 255, 255, 0.08) 70%,
-        rgba(255, 255, 255, 0) 100%
-      );
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
-    .glass-btn--lg {
+    /* Centred phone-first column on mobile and desktop alike */
+    .container {
       width: 100%;
-      min-height: 54px;
-      font-size: 0.975rem;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    /* Two-voice typography system */
+    .voice-display {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+    }
+
+    .voice-serif {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--rose);
+    }
+
+    .section-eyebrow {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      font-size: clamp(38px, 10.2vw, 52px);
+      color: var(--ink);
+    }
+
+    .section-heading .voice-serif {
+      font-size: 1.14em;
+      line-height: 0.92;
+      display: inline-block;
     }
 
     /* ==========================================================================
-       3. HERO (100svh) — Full-bleed clinic visual, top pill, oversized condensed
-          headline, subline, two glass buttons, bottom treatment marquee
+       3. LIQUID GLASS SURFACES (solid-rod curvature, top specular, base depth)
        ========================================================================== */
-    .hero {
-      position: relative;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      background-color: var(--bg-blush);
-    }
-
-    .hero-media {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-    }
-
-    .hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
-    }
-
-    /* Gentle readability scrim without darkening the bright clinic atmosphere */
-    .hero-media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
+    .glass-rod {
       background: linear-gradient(
         180deg,
-        rgba(255, 250, 252, 0.56) 0%,
-        rgba(255, 248, 250, 0.22) 34%,
-        rgba(247, 232, 236, 0.30) 68%,
-        rgba(247, 232, 236, 0.88) 100%
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.52) 56%,
+        rgba(247, 232, 236, 0.46) 100%
       );
+      backdrop-filter: blur(18px) saturate(1.38);
+      -webkit-backdrop-filter: blur(18px) saturate(1.38);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.92),
+        inset 0 -7px 14px rgba(42, 22, 32, 0.08),
+        0 14px 34px rgba(42, 22, 32, 0.12);
     }
 
-    .hero-top {
+    .glass-card {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.84) 0%,
+        rgba(255, 255, 255, 0.68) 65%,
+        rgba(247, 232, 236, 0.62) 100%
+      );
+      backdrop-filter: blur(16px) saturate(1.3);
+      -webkit-backdrop-filter: blur(16px) saturate(1.3);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+        inset 0 -8px 16px rgba(42, 22, 32, 0.06),
+        0 16px 36px rgba(42, 22, 32, 0.14);
+    }
+
+    /* ==========================================================================
+       4. BUTTON SYSTEM (exact spec)
+       ========================================================================== */
+    .btn {
       position: relative;
-      z-index: 2;
-      padding: max(18px, env(safe-area-inset-top)) 16px 0;
-      display: flex;
-      justify-content: center;
-    }
-
-    .clinic-pill {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 10px 18px;
-      border-radius: var(--radius-pill);
-      font-size: 0.8125rem;
-      font-weight: 600;
+      justify-content: center;
+      height: 56px;
+      border-radius: 999px;
+      padding: 0 8px 0 26px;
+      gap: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
       letter-spacing: 0.01em;
-      color: var(--ink);
-      max-width: 100%;
-    }
-
-    .clinic-pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--rose);
-      flex-shrink: 0;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 28px 18px 20px;
-      margin-top: auto;
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-variation-settings: "wdth" 74, "wght" 800;
-      font-stretch: condensed;
-      text-transform: uppercase;
-      font-size: clamp(2.55rem, 11.4vw, 3.35rem);
-      line-height: 0.94;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      margin-bottom: 14px;
-      max-width: 100%;
-    }
-
-    .hero-sub {
-      font-size: 0.98rem;
-      font-weight: 500;
-      line-height: 1.48;
-      color: var(--ink);
-      max-width: 34ch;
-      margin-bottom: 20px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .hero-actions .glass-btn--primary {
-      flex: 1 1 170px;
-    }
-
-    .hero-actions .glass-btn--call {
-      flex: 0 1 auto;
-      min-width: 112px;
-    }
-
-    /* Bottom thin treatment marquee strip */
-    .marquee {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      overflow: hidden;
-      padding: 11px 0;
-      background: rgba(255, 252, 253, 0.56);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 32s linear infinite;
-    }
-
-    .marquee-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-right: 14px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+      line-height: 1;
+      border: 0;
       white-space: nowrap;
+      box-shadow: var(--btn-shadow);
+      transition:
+        transform 160ms var(--ease-press),
+        background-color 260ms var(--ease-out),
+        box-shadow 260ms var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
-    .marquee-dot {
-      width: 4px;
-      height: 4px;
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--rose);
+      outline-offset: 2px;
+    }
+
+    .btn-chip {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background: var(--rose);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      transition: transform 280ms var(--ease-out), background-color 260ms var(--ease-out);
     }
 
-    @keyframes marqueeScroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
+    .btn:hover .btn-chip {
+      transform: translateX(2px);
+    }
+
+    /* Primary pill */
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--white);
+    }
+
+    .btn-primary .btn-chip {
+      background-color: var(--rose);
+      color: var(--white);
+    }
+
+    /* Secondary glass pill (light ground) */
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px) saturate(1.25);
+      -webkit-backdrop-filter: blur(14px) saturate(1.25);
+      color: var(--ink);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -5px 10px rgba(42, 22, 32, 0.05),
+        var(--btn-shadow);
+    }
+
+    .btn-secondary .btn-chip {
+      background-color: var(--rose-tint);
+      color: var(--ink);
+    }
+
+    /* Secondary glass pill (dark ground variant) */
+    .btn-secondary.btn-dark {
+      background-color: rgba(255, 255, 255, 0.10);
+      color: var(--white);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.24),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.2),
+        var(--btn-shadow);
+    }
+
+    .btn-secondary.btn-dark .btn-chip {
+      background-color: var(--rose);
+      color: var(--white);
+    }
+
+    /* Full-width variant in Visit card */
+    .btn-block {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    /* Header scaled primary pill */
+    .btn-header {
+      height: 40px;
+      padding: 0 5px 0 16px;
+      gap: 8px;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(42, 22, 32, 0.16);
+    }
+
+    .btn-header .btn-chip {
+      width: 30px;
+      height: 30px;
     }
 
     /* ==========================================================================
-       4. SHARED SECTION SPACING & HEADINGS
+       5. SECTION 0: LOADER (never blocks content even if JS fails)
        ========================================================================== */
-    .section {
-      padding: 26px 16px 0;
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      animation: loaderAutoHide 850ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
     }
 
-    .section-head {
-      margin-bottom: 14px;
-      padding: 0 2px;
-    }
-
-    .eyebrow {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--rose-deep);
-      margin-bottom: 5px;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-variation-settings: "wdth" 92, "wght" 700;
-      font-size: clamp(1.5rem, 6.2vw, 1.85rem);
-      line-height: 1.08;
+    .loader-mark {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 30px;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
 
-    /* ==========================================================================
-       5. TRUST STRIP — 3 glass chips (verified facts only)
-       ========================================================================== */
-    .trust-section {
-      padding: 18px 16px 2px;
+    .loader-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--rose);
+      display: inline-block;
     }
 
-    .trust-chips {
+    @keyframes loaderAutoHide {
+      0%, 48% {
+        transform: translateY(0%);
+      }
+      99% {
+        transform: translateY(-100%);
+      }
+      100% {
+        transform: translateY(-100%);
+        visibility: hidden;
+      }
+    }
+
+    .loader.is-js-controlled {
+      animation: none;
+    }
+
+    /* ==========================================================================
+       6. SECTION 1: FLOATING GLASS PILL HEADER
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 12px;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: calc(100% - 28px);
+      max-width: 492px;
+      height: 60px;
+      border-radius: 999px;
+      z-index: 100;
+      padding: 0 10px 0 11px;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      transition:
+        background 360ms var(--ease-out),
+        box-shadow 360ms var(--ease-out),
+        color 360ms var(--ease-out);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--rose);
+      color: var(--white);
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.05;
+      color: var(--ink);
+      transition: color 360ms var(--ease-out);
+    }
+
+    .brand-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: 9.5px;
+      line-height: 1.15;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(42, 34, 38, 0.56);
+      white-space: nowrap;
+      transition: color 360ms var(--ease-out);
+    }
+
+    /* Dark inversion when scrolled over dark plum Manifesto / Footer */
+    .site-header.is-dark {
+      background: linear-gradient(
+        180deg,
+        rgba(64, 35, 49, 0.82) 0%,
+        rgba(42, 22, 32, 0.72) 60%,
+        rgba(28, 12, 20, 0.78) 100%
+      );
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.22),
+        inset 0 -7px 14px rgba(0, 0, 0, 0.28),
+        0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .site-header.is-dark .brand-name {
+      color: var(--white);
+    }
+
+    .site-header.is-dark .brand-sub {
+      color: rgba(247, 232, 236, 0.68);
+    }
+
+    .site-header.is-dark .btn-header {
+      background-color: var(--white);
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       7. SECTION 2: HERO (blurred real photo backdrop, morph headline, cards)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      overflow: hidden;
+    }
+
+    .hero-ambient {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-ambient img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(60px) saturate(1.18);
+      transform: scale(1.4);
+      opacity: 0.62;
+      will-change: transform;
+    }
+
+    /* Soft blush wash blending ambient photography smoothly into the ground */
+    .hero-ambient::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(247, 232, 236, 0.42) 0%,
+        rgba(247, 232, 236, 0.68) 58%,
+        rgba(247, 232, 236, 0.98) 95%,
+        rgba(247, 232, 236, 1) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding-top: 108px;
+      padding-bottom: 40px;
     }
 
     .trust-chip {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 9px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 0.8rem;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.25;
+      margin-bottom: 20px;
     }
 
     .trust-chip svg {
@@ -463,773 +560,1823 @@
       flex-shrink: 0;
     }
 
-    /* ==========================================================================
-       6. TREATMENTS BENTO GRID — 1 featured large card + smaller cards
-       ========================================================================== */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+    .hero-headline {
+      font-size: clamp(39px, 11.2vw, 49px);
+      color: var(--ink);
     }
 
-    .treatment-card {
-      border-radius: var(--radius-card);
-      padding: 10px 10px 14px;
+    .hero-headline .morph-tail {
+      display: block;
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--rose);
+      font-size: clamp(48px, 13.5vw, 60px);
+      line-height: 0.98;
+      margin-top: 2px;
+      min-height: 1.05em;
+      perspective: 700px;
+    }
+
+    .morph-char {
+      display: inline-block;
+      transform-origin: 50% 60%;
+      will-change: transform, opacity;
+    }
+
+    .hero-subline {
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink-70);
+      max-width: 39ch;
+    }
+
+    .hero-actions {
+      margin-top: 24px;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
-    .treatment-card--featured {
-      grid-column: 1 / -1;
-      padding: 12px 12px 16px;
+    /* Hero photo card + floating notification cards */
+    .hero-stage {
+      position: relative;
+      margin-top: 30px;
     }
 
-    .treatment-media {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: var(--radius-media);
+    .hero-photo-frame {
+      border-radius: 28px;
+      aspect-ratio: 4 / 5;
       overflow: hidden;
-      background: var(--bg-blush);
-      margin-bottom: 12px;
+      box-shadow: var(--card-shadow);
+      background-color: var(--rose-tint);
     }
 
-    .treatment-card--featured .treatment-media {
-      aspect-ratio: 16 / 11;
-    }
-
-    .treatment-media img {
+    .hero-photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transform: scale(1.15);
+      will-change: transform;
     }
 
-    .treatment-body {
-      padding: 0 4px;
+    .notif-card {
+      position: absolute;
+      z-index: 4;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .notif-card--top {
+      top: 18px;
+      right: -6px;
+    }
+
+    .notif-card--bottom {
+      bottom: 20px;
+      left: -6px;
+    }
+
+    .notif-float {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px 8px 8px;
+      border-radius: 18px;
+      will-change: transform;
+    }
+
+    .notif-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .notif-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .notif-meta {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink-55);
+      white-space: nowrap;
+    }
+
+    .scroll-hint {
+      margin-top: 26px;
       display: flex;
       flex-direction: column;
-      flex: 1;
-    }
-
-    .treatment-name {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-variation-settings: "wdth" 94, "wght" 700;
-      font-size: 1.02rem;
-      line-height: 1.18;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      margin-bottom: 5px;
-    }
-
-    .treatment-card--featured .treatment-name {
-      font-size: 1.22rem;
-    }
-
-    .treatment-desc {
-      font-size: 0.8125rem;
-      line-height: 1.45;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-    }
-
-    .treatment-card--featured .treatment-desc {
-      font-size: 0.875rem;
-    }
-
-    .consult-link {
-      margin-top: auto;
-      display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 0.8rem;
+      gap: 8px;
+    }
+
+    .scroll-hint-line {
+      width: 1px;
+      height: 28px;
+      background-color: rgba(42, 34, 38, 0.30);
+    }
+
+    .scroll-hint-label {
+      font-size: 11px;
       font-weight: 700;
-      color: var(--rose-deep);
-      padding: 4px 0;
-      width: fit-content;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-55);
     }
 
-    .consult-link svg {
-      transition: transform 180ms var(--ease-out);
+    /* ==========================================================================
+       8. SECTION 3: TREATMENT MARQUEE (on continuous white surface)
+       ========================================================================== */
+    .marquee-band {
+      background-color: transparent;
+      padding: 20px 0;
+      overflow: hidden;
     }
 
-    @media (hover: hover) {
-      .consult-link:hover svg {
-        transform: translateX(3px);
+    .marquee-viewport {
+      display: flex;
+      width: max-content;
+      animation: marqueeRun 28s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .marquee-item {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 0 18px;
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--rose);
+      flex-shrink: 0;
+    }
+
+    @keyframes marqueeRun {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
       }
     }
 
     /* ==========================================================================
-       7. DOCTOR CARD
+       9. SECTION 4: PINNED MANIFESTO (Lando dark plum surface)
        ========================================================================== */
-    .doctor-card {
-      border-radius: var(--radius-card);
-      padding: 14px 14px 20px;
-    }
-
-    .doctor-portrait {
-      width: 100%;
-      aspect-ratio: 4 / 4.4;
-      border-radius: var(--radius-media);
-      overflow: hidden;
-      background: var(--bg-blush);
-      margin-bottom: 16px;
-    }
-
-    .doctor-portrait img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 14%;
-    }
-
-    .doctor-copy {
-      padding: 0 4px;
-    }
-
-    .doctor-name {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-variation-settings: "wdth" 94, "wght" 700;
-      font-size: 1.16rem;
-      line-height: 1.24;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-
-    .doctor-note {
-      font-size: 0.9rem;
-      line-height: 1.5;
-      color: var(--ink-muted);
-    }
-
-    /* ==========================================================================
-       8. WHY US — 3 horizontal rows (small image + heading + one line)
-       ========================================================================== */
-    .why-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .why-row {
-      border-radius: 24px;
-      padding: 10px 14px 10px 10px;
+    .manifesto {
+      position: relative;
+      min-height: 100svh;
       display: flex;
       align-items: center;
-      gap: 14px;
+      color: var(--white);
+      padding: 88px 0;
     }
 
-    .why-thumb {
-      width: 68px;
-      height: 68px;
-      border-radius: 16px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: var(--bg-blush);
-    }
-
-    .why-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .why-text h3 {
-      font-family: var(--font-display);
+    .manifesto-eyebrow {
+      font-size: 12px;
       font-weight: 700;
-      font-size: 0.98rem;
-      line-height: 1.22;
-      color: var(--ink);
-      margin-bottom: 3px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose-tint);
+      margin-bottom: 20px;
     }
 
-    .why-text p {
-      font-size: 0.83rem;
-      line-height: 1.4;
-      color: var(--ink-muted);
+    .manifesto-lines {
+      font-size: clamp(40px, 11.4vw, 56px);
+      line-height: 0.96;
+      color: var(--white);
     }
 
-    /* ==========================================================================
-       9. VISIT SECTION — Area line + Call & WhatsApp glass buttons
-       ========================================================================== */
-    .visit-card {
-      border-radius: var(--radius-card);
-      padding: 22px 18px 20px;
+    .manifesto-line {
+      display: block;
     }
 
-    .visit-area {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.28rem;
-      line-height: 1.2;
-      color: var(--ink);
-      margin-bottom: 16px;
-    }
-
-    .visit-area svg {
-      color: var(--rose);
-      flex-shrink: 0;
-    }
-
-    .visit-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .visit-card.is-highlighted {
-      box-shadow:
-        inset 0 2px 4px rgba(255, 255, 255, 0.96),
-        inset 0 10px 20px rgba(255, 255, 255, 0.42),
-        inset 0 -9px 16px rgba(138, 72, 92, 0.14),
-        0 0 0 3px rgba(196, 104, 122, 0.24),
-        0 18px 36px rgba(167, 78, 97, 0.14);
-    }
-
-    /* ==========================================================================
-       10. FOOTER
-       ========================================================================== */
-    .footer {
-      padding: 32px 20px calc(108px + env(safe-area-inset-bottom));
-      text-align: center;
-    }
-
-    .footer-brand {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .footer-email {
+    .manifesto-word-mask {
       display: inline-block;
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--rose-deep);
-      word-break: break-word;
-      margin-bottom: 14px;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.14em;
+      margin-bottom: -0.14em;
     }
 
-    .footer-credit {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
+    .manifesto-word {
+      display: inline-block;
+      will-change: transform;
     }
 
-    .footer-note {
-      font-size: 0.75rem;
-      line-height: 1.45;
-      color: var(--ink-soft);
-      max-width: 34ch;
-      margin: 0 auto;
+    .manifesto-accent-wrap {
+      position: relative;
+      display: inline-block;
     }
 
-    /* ==========================================================================
-       11. STICKY BOTTOM BAR — Always visible solid-rod glass capsule
-       ========================================================================== */
-    .sticky-wrap {
-      position: fixed;
-      left: 50%;
-      bottom: max(12px, env(safe-area-inset-bottom));
-      transform: translateX(-50%);
-      width: calc(min(100vw, var(--col-max)) - 24px);
-      z-index: 40;
+    .manifesto-lines .voice-serif {
+      color: var(--rose-dark-ui);
+      font-size: 1.15em;
+      padding-right: 0.08em;
+    }
+
+    /* Permitted Lando motif: hand-drawn thin scribble underline SVG stroke */
+    .manifesto-scribble {
+      position: absolute;
+      left: -2%;
+      right: -2%;
+      bottom: -8px;
+      width: 104%;
+      height: 18px;
+      overflow: visible;
       pointer-events: none;
     }
 
-    .sticky-bar {
-      pointer-events: auto;
-      border-radius: var(--radius-pill);
-      padding: 5px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4px;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.80) 0%,
-        rgba(255, 248, 250, 0.58) 52%,
-        rgba(247, 232, 236, 0.68) 100%
-      );
-      box-shadow:
-        inset 0 2px 3px rgba(255, 255, 255, 0.96),
-        inset 0 9px 16px rgba(255, 255, 255, 0.36),
-        inset 0 -9px 14px rgba(138, 72, 92, 0.14),
-        0 14px 32px rgba(68, 30, 44, 0.16);
+    .manifesto-scribble path {
+      fill: none;
+      stroke: var(--rose);
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .sticky-seg {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 8px 6px;
-      border-radius: var(--radius-pill);
-      font-size: 0.825rem;
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
-      transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .sticky-seg:active {
-      transform: scale(0.98);
-    }
-
-    .sticky-seg--book {
-      background: linear-gradient(180deg, #CF7687 0%, #B85A6D 100%);
-      color: #FFFFFF;
-      box-shadow:
-        inset 0 1px 2px rgba(255, 238, 242, 0.6),
-        inset 0 -4px 8px rgba(96, 28, 44, 0.22);
-    }
-
-    .sticky-seg svg {
-      flex-shrink: 0;
+    .manifesto-support {
+      margin-top: 30px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: rgba(247, 232, 236, 0.84);
+      max-width: 34ch;
+      will-change: transform, opacity;
     }
 
     /* ==========================================================================
-       12. SOFT REVEAL-ON-SCROLL (translateY 12px + fade, 500ms ease-out)
+       10. SECTION 5: TREATMENTS (staggered 2-col converging grid)
        ========================================================================== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 500ms ease-out, transform 500ms ease-out;
-      transition-delay: var(--delay, 0ms);
+    .treatments {
+      padding: 88px 0 96px;
     }
 
-    .reveal.is-visible {
+    .treatments-grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .treatments-col {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      will-change: transform;
+    }
+
+    .treatments-col--right {
+      margin-top: 56px;
+    }
+
+    .treat-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .treat-media {
+      position: relative;
+      border-radius: 24px;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: var(--blush);
+      box-shadow: 0 16px 36px rgba(42, 22, 32, 0.08);
+    }
+
+    .treat-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 450ms var(--ease-out);
+      will-change: transform;
+    }
+
+    /* Notched bottom-left label tab (Lando stepped/chamfered corner) */
+    .treat-tab {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      background-color: var(--white);
+      color: var(--rose);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 16px 7px 12px;
+      clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 0 100%);
+      transition:
+        background-color 450ms var(--ease-out),
+        color 450ms var(--ease-out);
+    }
+
+    .treat-card:hover .treat-media img,
+    .treat-card:focus-within .treat-media img,
+    .treat-card.is-tapped .treat-media img {
+      transform: scale(1.06);
+    }
+
+    .treat-card:hover .treat-tab,
+    .treat-card:focus-within .treat-tab,
+    .treat-card.is-tapped .treat-tab {
+      background-color: var(--rose);
+      color: var(--white);
+    }
+
+    .treat-name {
+      margin-top: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .treat-desc {
+      margin-top: 5px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ink-70);
+    }
+
+    /* Card text link — NOT a pill or button */
+    .treat-link {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--rose);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      transition:
+        text-decoration-color 260ms var(--ease-out),
+        text-underline-offset 260ms var(--ease-out),
+        transform 160ms var(--ease-press);
+    }
+
+    .treat-link svg {
+      transition: transform 280ms var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .treat-card:hover .treat-link,
+    .treat-link:hover,
+    .treat-link:focus-visible,
+    .treat-card.is-tapped .treat-link {
+      text-decoration-color: var(--rose);
+      text-underline-offset: 6px;
+    }
+
+    .treat-card:hover .treat-link svg,
+    .treat-link:hover svg {
+      transform: translateX(3px);
+    }
+
+    .treat-link:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       11. SECTION 6: DOCTOR (editorial portrait + floating glass fact card)
+       ========================================================================== */
+    .doctor {
+      padding: 64px 0 88px;
+    }
+
+    .doctor-stage {
+      margin-top: 26px;
+      position: relative;
+    }
+
+    .doctor-photo-frame {
+      border-radius: 28px;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      background-color: var(--rose-tint);
+    }
+
+    .doctor-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      transform: scale(1.12);
+      will-change: transform;
+    }
+
+    .doctor-card {
+      position: relative;
+      z-index: 3;
+      margin: -68px 14px 0;
+      padding: 20px 20px 22px;
+      border-radius: 24px;
+      will-change: transform;
+    }
+
+    .doctor-name {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .doctor-role {
+      margin-top: 3px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--rose);
+    }
+
+    .doctor-line {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink-70);
+    }
+
+    /* ==========================================================================
+       12. SECTION 7: WHY US (Lando fanned rotated cards)
+       ========================================================================== */
+    .why-us {
+      padding: 40px 0 88px;
+    }
+
+    .fan-stage {
+      position: relative;
+      margin-top: 32px;
+      height: 940px;
+    }
+
+    .fan-card {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 228px;
+      margin-left: -114px;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(42, 22, 32, 0.16);
+      background-color: var(--white);
+      text-align: left;
+      padding: 0;
+      transition: box-shadow 450ms var(--ease-out);
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    .fan-card-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background-color: var(--rose-tint);
+    }
+
+    .fan-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 450ms var(--ease-out);
+    }
+
+    .fan-card--1 {
+      z-index: 1;
+      transform: translate3d(-18px, 0px, 0) rotate(-6deg);
+    }
+
+    .fan-card--2 {
+      z-index: 2;
+      transform: translate3d(0px, 44px, 0) rotate(0deg);
+    }
+
+    .fan-card--3 {
+      z-index: 3;
+      transform: translate3d(18px, 88px, 0) rotate(6deg);
+    }
+
+    .fan-card--3 .fan-card-media img {
+      /* Frame clinic corner (arched window, eucalyptus vase, sunlit blush cabinetry) */
+      object-position: 28% 44%;
+    }
+
+    .fan-caption {
+      position: relative;
+      background-color: var(--white);
+      padding: 13px 15px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .fan-card.is-front {
+      z-index: 30 !important;
+      box-shadow: 0 30px 64px rgba(42, 22, 32, 0.24);
+    }
+
+    .fan-card.is-front .fan-card-media img {
+      transform: scale(1.04);
+    }
+
+    /* ==========================================================================
+       13. SECTION 8: VISIT (#visit — inset full-bleed reception + glass card)
+       ========================================================================== */
+    .visit {
+      padding: 16px 0 88px;
+    }
+
+    .visit-band {
+      position: relative;
+      margin: 0 16px;
+      border-radius: 32px;
+      overflow: hidden;
+      min-height: 550px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 200px 16px 18px;
+      box-shadow: var(--card-shadow);
+      background-color: var(--rose-tint);
+    }
+
+    .visit-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      transform: scale(1.12);
+      will-change: transform;
+    }
+
+    .visit-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(42, 22, 32, 0.02) 0%,
+        rgba(42, 22, 32, 0.14) 55%,
+        rgba(42, 22, 32, 0.34) 100%
+      );
+      pointer-events: none;
+    }
+
+    .visit-card {
+      position: relative;
+      z-index: 2;
+      border-radius: 26px;
+      padding: 24px 18px 20px;
+    }
+
+    .visit-heading {
+      font-size: clamp(32px, 9vw, 42px);
+      color: var(--ink);
+    }
+
+    .visit-area {
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-70);
+    }
+
+    .visit-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .visit-email {
+      margin-top: 16px;
+      display: block;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-70);
+      word-break: break-word;
+    }
+
+    .visit-email:hover {
+      color: var(--rose);
+    }
+
+    /* ==========================================================================
+       14. SECTION 9: FOOTER (dark plum, giant wordmark, low-opacity marquee)
+       ========================================================================== */
+    .site-footer {
+      position: relative;
+      background-color: transparent;
+      color: var(--blush);
+      padding-top: 40px;
+      padding-bottom: calc(116px + env(safe-area-inset-bottom));
+      overflow: hidden;
+    }
+
+    .footer-marquee {
+      opacity: 0.16;
+      padding: 14px 0 28px;
+      overflow: hidden;
+    }
+
+    .footer-marquee .marquee-item {
+      color: var(--blush);
+    }
+
+    .footer-wordmark-wrap {
+      position: relative;
+      text-align: center;
+      padding: 8px 0 28px;
+      user-select: none;
+    }
+
+    .footer-wordmark {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(52px, 16.2vw, 84px);
+      line-height: 0.88;
+      letter-spacing: -0.025em;
+      color: var(--blush);
+      display: block;
+    }
+
+    .footer-wordmark-sub {
+      position: relative;
+      display: inline-block;
+      margin-top: -12px;
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: clamp(24px, 6.8vw, 34px);
+      line-height: 1;
+      color: var(--rose-dark-ui);
+    }
+
+    .footer-meta {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .footer-contact-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--blush);
+      opacity: 0.9;
+      transition: opacity 200ms var(--ease-out), color 200ms var(--ease-out);
+    }
+
+    .footer-contact-link:hover {
       opacity: 1;
-      transform: translateY(0);
+      color: var(--rose-dark-ui);
+    }
+
+    .footer-legal {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(247, 232, 236, 0.56);
+    }
+
+    /* ==========================================================================
+       15. SECTION 10: FLOATING BOTTOM DOCK
+       ========================================================================== */
+    .dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      width: calc(100% - 32px);
+      max-width: 488px;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      height: 64px;
+      border-radius: 999px;
+      padding: 8px;
+      z-index: 95;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      gap: 4px;
+      transition:
+        transform 360ms var(--ease-out),
+        opacity 260ms var(--ease-out);
+      will-change: transform, opacity;
+    }
+
+    .dock.is-hidden {
+      transform: translateY(calc(100% + 28px));
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .dock-seg {
+      height: 48px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: transform 160ms var(--ease-press), background-color 220ms var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dock-seg:active {
+      transform: scale(0.97);
+    }
+
+    .dock-seg:hover {
+      background-color: rgba(42, 22, 32, 0.05);
+    }
+
+    .dock-book {
+      height: 48px;
+      border-radius: 999px;
+      background-color: var(--ink);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 20px rgba(42, 22, 32, 0.20);
+      transition: transform 160ms var(--ease-press), background-color 220ms var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dock-book:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       16. REDUCED MOTION & SMALL WIDTH POLISH (360px+)
+       ========================================================================== */
+    @media (max-width: 374px) {
+      .brand-sub {
+        font-size: 9px;
+        letter-spacing: 0.04em;
+      }
+
+      .btn-header {
+        padding: 0 5px 0 13px;
+        font-size: 13px;
+      }
+
+      .treatments-grid {
+        gap: 12px;
+      }
+
+      .fan-card {
+        width: 216px;
+        margin-left: -108px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .marquee-track {
+      .loader {
+        display: none;
+      }
+
+      .marquee-band {
+        background-color: var(--white);
+      }
+
+      .manifesto,
+      .site-footer {
+        background-color: var(--plum);
+      }
+
+      .treatments {
+        background-color: var(--white);
+      }
+
+      .marquee-viewport {
         animation: none;
       }
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      html {
-        scroll-behavior: auto;
-      }
-    }
 
-    /* Small phone (360px) micro-tightening */
-    @media (max-width: 375px) {
-      .bento-grid {
-        gap: 10px;
+      .hero-photo-frame img,
+      .doctor-photo-frame img,
+      .visit-bg {
+        transform: none;
       }
-      .treatment-name {
-        font-size: 0.94rem;
+
+      .fan-stage {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
       }
-      .treatment-desc {
-        font-size: 0.78rem;
-      }
-      .sticky-seg {
-        font-size: 0.78rem;
-        gap: 5px;
+
+      .fan-card {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        transform: none !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <main class="phone-shell">
+  <!-- 0. LOADER -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <span>Enchant</span><span class="loader-dot"></span>
+    </div>
+  </div>
 
-    <!-- 1. HERO (100svh) -->
-    <section class="hero" id="top">
-      <div class="hero-media">
-        <img
-          src="assets/hero.webp"
-          alt="Bright modern dental and facial aesthetics suite in soft morning daylight"
-          width="780"
-          height="1688"
-          fetchpriority="high"
-        >
+  <!-- 1. FLOATING GLASS PILL HEADER -->
+  <header class="site-header glass-rod" id="site-header">
+    <a href="#top" class="brand-lockup" aria-label="Enchant Dentistry and Aesthetics home">
+      <span class="brand-badge" aria-hidden="true">E</span>
+      <span class="brand-text">
+        <span class="brand-name">Enchant</span>
+        <span class="brand-sub">DENTISTRY &amp; AESTHETICS</span>
+      </span>
+    </a>
+    <a href="#visit" class="btn btn-primary btn-header" data-scroll-to="#visit">
+      <span>Book a visit</span>
+      <span class="btn-chip" aria-hidden="true">
+        <!-- Phosphor-style CaretRight glyph -->
+        <svg width="15" height="15" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="96 48 176 128 96 208" />
+        </svg>
+      </span>
+    </a>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- Real photo blurred ambient backdrop (no CSS gradient blobs) -->
+      <div class="hero-ambient" aria-hidden="true">
+        <img src="assets/hero-clinic.webp" alt="">
       </div>
 
-      <div class="hero-top">
-        <div class="glass-rod clinic-pill">
-          <span class="clinic-pill-dot" aria-hidden="true"></span>
-          <span>Enchant Dentistry &amp; Aesthetics</span>
-        </div>
-      </div>
-
-      <div class="hero-content">
-        <h1 class="hero-title">Where dentistry meets aesthetics.</h1>
-        <p class="hero-sub">Smile design and facial aesthetics in Sanjaynagar — gentle dentistry with an eye for beauty.</p>
-        <div class="hero-actions">
-          <a href="#visit" class="glass-rod glass-btn glass-btn--primary tappable" data-scroll-visit>
-            <!-- Phosphor CalendarCheck -->
-            <svg width="18" height="18" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-              <rect x="40" y="40" width="176" height="176" rx="16" stroke="currentColor" stroke-width="18"/>
-              <path d="M176 24V56M80 24V56M40 88H216M92 152L116 176L164 128" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Book a visit</span>
-          </a>
-          <a href="tel:+919035473228" class="glass-rod glass-btn glass-btn--call tappable">
-            <!-- Phosphor Phone -->
-            <svg width="18" height="18" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-              <path d="M92.48 124.83a84.35 84.35 0 0 0 38.86 38.68 8 8 0 0 0 7.9-.6l25.05-16.7a8 8 0 0 1 7.6-.69l46.84 20.07a8 8 0 0 1 4.78 8.37A48 48 0 0 1 176 216 136 136 0 0 1 40 80a48 48 0 0 1 42.04-47.51 8 8 0 0 1 8.37 4.78l20.07 46.84a8 8 0 0 1-.66 7.57l-16.72 25.25a8 8 0 0 0-.62 7.9Z" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Call</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="marquee" aria-label="Clinic treatments">
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <span>Smile Design &amp; Veneers</span><span class="marquee-dot" aria-hidden="true"></span>
-            <span>Clear Aligners</span><span class="marquee-dot" aria-hidden="true"></span>
-            <span>Teeth Whitening</span><span class="marquee-dot" aria-hidden="true"></span>
-            <span>Dental Implants</span><span class="marquee-dot" aria-hidden="true"></span>
-            <span>Root Canal Treatment</span><span class="marquee-dot" aria-hidden="true"></span>
-            <span>Facial Aesthetics</span><span class="marquee-dot" aria-hidden="true"></span>
-          </div>
-          <div class="marquee-group" aria-hidden="true">
-            <span>Smile Design &amp; Veneers</span><span class="marquee-dot"></span>
-            <span>Clear Aligners</span><span class="marquee-dot"></span>
-            <span>Teeth Whitening</span><span class="marquee-dot"></span>
-            <span>Dental Implants</span><span class="marquee-dot"></span>
-            <span>Root Canal Treatment</span><span class="marquee-dot"></span>
-            <span>Facial Aesthetics</span><span class="marquee-dot"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. TRUST STRIP — 3 glass chips with verified facts only -->
-    <section class="trust-section" aria-label="Clinic highlights">
-      <div class="trust-chips">
-        <div class="glass-rod trust-chip reveal" style="--delay: 0ms;">
-          <!-- Phosphor Star -->
-          <svg width="15" height="15" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-            <path d="M128 189.09l54.72 33.65a8.4 8.4 0 0 0 12.52-9.17l-14.88-62.79 48.7-42a8.46 8.46 0 0 0-4.79-14.83l-63.83-5.13-24.64-59.43a8.38 8.38 0 0 0-15.6 0L95.56 88.82l-63.83 5.13a8.46 8.46 0 0 0-4.79 14.83l48.7 42-14.88 62.79a8.4 8.4 0 0 0 12.52 9.17Z" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+      <div class="container hero-inner">
+        <div class="trust-chip glass-card">
+          <!-- Phosphor-style Star glyph -->
+          <svg width="15" height="15" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+            <path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z" />
           </svg>
-          <span>Rated 5.0 on JustDial (73 ratings)</span>
+          <span>Rated 5.0 on JustDial &middot; Sanjaynagar</span>
         </div>
-        <div class="glass-rod trust-chip reveal" style="--delay: 60ms;">
-          <!-- Phosphor MapPin -->
-          <svg width="15" height="15" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-            <circle cx="128" cy="104" r="32" stroke="currentColor" stroke-width="18"/>
-            <path d="M208 104c0 72-80 128-80 128s-80-56-80-128a80 80 0 0 1 160 0Z" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Sanjaynagar, Bengaluru</span>
-        </div>
-        <div class="glass-rod trust-chip reveal" style="--delay: 120ms;">
-          <!-- Phosphor PlusCircle -->
-          <svg width="15" height="15" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-            <circle cx="128" cy="128" r="96" stroke="currentColor" stroke-width="18"/>
-            <path d="M88 128H168M128 88V168" stroke="currentColor" stroke-width="18" stroke-linecap="round"/>
-          </svg>
-          <span>Dentistry + Aesthetics</span>
-        </div>
-      </div>
-    </section>
 
-    <!-- 3. TREATMENTS — Bento Grid -->
-    <section class="section" id="treatments">
-      <div class="section-head reveal">
-        <p class="eyebrow">Treatments</p>
-        <h2 class="section-title">Smile &amp; aesthetic care</h2>
-      </div>
+        <h1 class="hero-headline voice-display" id="hero-title" aria-label="Where dentistry meets aesthetics.">
+          <span>WHERE DENTISTRY MEETS</span>
+          <span class="morph-tail" id="morph-tail" aria-hidden="true">aesthetics.</span>
+        </h1>
 
-      <div class="bento-grid">
-        <!-- 1. Featured Large Card -->
-        <article class="glass-rod treatment-card treatment-card--featured reveal" style="--delay: 0ms;">
-          <div class="treatment-media">
-            <img src="assets/treatment-smile-design.webp" alt="Porcelain veneers arranged on a warm ivory ceramic dish" width="720" height="720" loading="lazy">
-          </div>
-          <div class="treatment-body">
-            <h3 class="treatment-name">Smile Design &amp; Veneers</h3>
-            <p class="treatment-desc">A previewed, planned makeover for the smile you picture.</p>
-            <a href="#visit" class="consult-link tappable" data-scroll-visit>
-              <span>Book a consultation</span>
-              <svg width="14" height="14" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-                <path d="M40 128H216M144 56L216 128L144 200" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- 2. Clear Aligners -->
-        <article class="glass-rod treatment-card reveal" style="--delay: 60ms;">
-          <div class="treatment-media">
-            <img src="assets/treatment-clear-aligners.webp" alt="Transparent orthodontic clear aligner on pale blush travertine" width="720" height="720" loading="lazy">
-          </div>
-          <div class="treatment-body">
-            <h3 class="treatment-name">Clear Aligners</h3>
-            <p class="treatment-desc">Straighten discreetly, without wires or brackets.</p>
-            <a href="#visit" class="consult-link tappable" data-scroll-visit>
-              <span>Book a consultation</span>
-              <svg width="14" height="14" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-                <path d="M40 128H216M144 56L216 128L144 200" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- 3. Teeth Whitening -->
-        <article class="glass-rod treatment-card reveal" style="--delay: 120ms;">
-          <div class="treatment-media">
-            <img src="assets/treatment-teeth-whitening.webp" alt="Luminous pearlescent enamel aesthetic composition" width="720" height="720" loading="lazy">
-          </div>
-          <div class="treatment-body">
-            <h3 class="treatment-name">Teeth Whitening</h3>
-            <p class="treatment-desc">A brighter smile in one sitting, gentle on enamel.</p>
-            <a href="#visit" class="consult-link tappable" data-scroll-visit>
-              <span>Book a consultation</span>
-              <svg width="14" height="14" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-                <path d="M40 128H216M144 56L216 128L144 200" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- 4. Dental Implants -->
-        <article class="glass-rod treatment-card reveal" style="--delay: 180ms;">
-          <div class="treatment-media">
-            <img src="assets/treatment-dental-implants.webp" alt="Ceramic dental crown and precision implant fixture on stone" width="720" height="720" loading="lazy">
-          </div>
-          <div class="treatment-body">
-            <h3 class="treatment-name">Dental Implants</h3>
-            <p class="treatment-desc">Permanent replacements that look and work like your own teeth.</p>
-            <a href="#visit" class="consult-link tappable" data-scroll-visit>
-              <span>Book a consultation</span>
-              <svg width="14" height="14" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-                <path d="M40 128H216M144 56L216 128L144 200" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- 5. Root Canal Treatment -->
-        <article class="glass-rod treatment-card reveal" style="--delay: 240ms;">
-          <div class="treatment-media">
-            <img src="assets/treatment-root-canal.webp" alt="Minimalist dental care instruments and frosted rose glass vessel" width="720" height="720" loading="lazy">
-          </div>
-          <div class="treatment-body">
-            <h3 class="treatment-name">Root Canal Treatment</h3>
-            <p class="treatment-desc">Calm, careful relief from tooth pain.</p>
-            <a href="#visit" class="consult-link tappable" data-scroll-visit>
-              <span>Book a consultation</span>
-              <svg width="14" height="14" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-                <path d="M40 128H216M144 56L216 128L144 200" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- 6. Facial Aesthetics (spanning full width cleanly to close bento grid) -->
-        <article class="glass-rod treatment-card treatment-card--featured reveal" style="--delay: 300ms;">
-          <div class="treatment-media">
-            <img src="assets/treatment-facial-aesthetics.webp" alt="Frosted blush clinical serum bottle with rose-gold dropper" width="720" height="720" loading="lazy">
-          </div>
-          <div class="treatment-body">
-            <h3 class="treatment-name">Facial Aesthetics</h3>
-            <p class="treatment-desc">Subtle, natural-looking aesthetic treatments by a doctor.</p>
-            <a href="#visit" class="consult-link tappable" data-scroll-visit>
-              <span>Book a consultation</span>
-              <svg width="14" height="14" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-                <path d="M40 128H216M144 56L216 128L144 200" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 4. DOCTOR -->
-    <section class="section" id="doctor">
-      <div class="section-head reveal">
-        <p class="eyebrow">Your Doctor</p>
-        <h2 class="section-title">Doctor-led care</h2>
-      </div>
-
-      <article class="glass-rod doctor-card reveal" style="--delay: 60ms;">
-        <div class="doctor-portrait">
-          <img
-            src="assets/doctor.webp"
-            alt="Illustrated portrait representing clinical care at Enchant Dentistry & Aesthetics"
-            width="600"
-            height="800"
-            loading="lazy"
-          >
-        </div>
-        <div class="doctor-copy">
-          <h3 class="doctor-name">Dr. Sanjana B S — Founder, Enchant Dentistry &amp; Aesthetics</h3>
-          <p class="doctor-note">A doctor-led clinic where dental science meets aesthetic detail.</p>
-        </div>
-      </article>
-    </section>
-
-    <!-- 5. WHY US -->
-    <section class="section" id="why-us">
-      <div class="section-head reveal">
-        <p class="eyebrow">Why Enchant</p>
-        <h2 class="section-title">Designed for calm, clinical precision</h2>
-      </div>
-
-      <div class="why-list">
-        <article class="glass-rod why-row reveal" style="--delay: 0ms;">
-          <div class="why-thumb">
-            <img src="assets/why-doctor-led.webp" alt="Clinical vial and precision instrument on marble" width="512" height="512" loading="lazy">
-          </div>
-          <div class="why-text">
-            <h3>Doctor-led aesthetics</h3>
-            <p>Doctor-led aesthetics — treatments by a qualified doctor, always.</p>
-          </div>
-        </article>
-
-        <article class="glass-rod why-row reveal" style="--delay: 60ms;">
-          <div class="why-thumb">
-            <img src="assets/why-natural-results.webp" alt="Rose quartz stone and clear glass orb in soft natural light" width="512" height="512" loading="lazy">
-          </div>
-          <div class="why-text">
-            <h3>Natural results</h3>
-            <p>Natural results — enhancement that still looks like you.</p>
-          </div>
-        </article>
-
-        <article class="glass-rod why-row reveal" style="--delay: 120ms;">
-          <div class="why-thumb">
-            <img src="assets/why-patient-rated.webp" alt="Warm ceramic cup on a pale blush travertine coaster" width="512" height="512" loading="lazy">
-          </div>
-          <div class="why-text">
-            <h3>Rated 5.0 on JustDial</h3>
-            <p>Rated 5.0 by patients on JustDial.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 6. VISIT -->
-    <section class="section" id="visit">
-      <div class="section-head reveal">
-        <p class="eyebrow">Visit</p>
-        <h2 class="section-title">Book a consultation</h2>
-      </div>
-
-      <div class="glass-rod visit-card reveal" id="visitCard" style="--delay: 60ms;">
-        <p class="visit-area">
-          <!-- Phosphor MapPin -->
-          <svg width="20" height="20" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-            <circle cx="128" cy="104" r="32" stroke="currentColor" stroke-width="18"/>
-            <path d="M208 104c0 72-80 128-80 128s-80-56-80-128a80 80 0 0 1 160 0Z" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Sanjaynagar, Bengaluru</span>
+        <p class="hero-subline">
+          Smile design and facial aesthetics in Sanjaynagar — gentle dentistry with an eye for beauty.
         </p>
 
-        <div class="visit-actions">
-          <a href="tel:+919035473228" class="glass-rod glass-btn glass-btn--primary glass-btn--lg tappable">
-            <!-- Phosphor Phone -->
-            <svg width="19" height="19" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-              <path d="M92.48 124.83a84.35 84.35 0 0 0 38.86 38.68 8 8 0 0 0 7.9-.6l25.05-16.7a8 8 0 0 1 7.6-.69l46.84 20.07a8 8 0 0 1 4.78 8.37A48 48 0 0 1 176 216 136 136 0 0 1 40 80a48 48 0 0 1 42.04-47.51 8 8 0 0 1 8.37 4.78l20.07 46.84a8 8 0 0 1-.66 7.57l-16.72 25.25a8 8 0 0 0-.62 7.9Z" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Call +91 9035473228</span>
+        <div class="hero-actions">
+          <a href="#visit" class="btn btn-primary" data-scroll-to="#visit">
+            <span>Book a visit</span>
+            <span class="btn-chip" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="96 48 176 128 96 208" />
+              </svg>
+            </span>
           </a>
 
-          <a href="https://wa.me/919035473228" target="_blank" rel="noopener noreferrer" class="glass-rod glass-btn glass-btn--lg tappable">
-            <!-- Phosphor WhatsappLogo -->
-            <svg width="19" height="19" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-              <path d="M72 104a32 32 0 0 1 32-32l12 28-14 14a76.26 76.26 0 0 0 40 40l14-14 28 12a32 32 0 0 1-32 32A80 80 0 0 1 72 104Z" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M45.37 173.49A96 96 0 1 1 82.51 210.63L42.84 221.7a6 6 0 0 1-7.54-7.54Z" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+          <a href="https://wa.me/919035473228?text=Hi%20Enchant%20Dentistry%20%26%20Aesthetics%2C%20I%20would%20like%20to%20book%20a%20visit." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
             <span>WhatsApp</span>
+            <span class="btn-chip" aria-hidden="true">
+              <!-- Phosphor-style WhatsappLogo glyph -->
+              <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M45.4,177A95.9,95.9,0,1,1,79,210.6h0L45.8,220a7.9,7.9,0,0,1-9.8-9.8L45.4,177Z" />
+                <path d="M152.1,184A79.9,79.9,0,0,1,72,103.9,28,28,0,0,1,100,76h6.4a8.2,8.2,0,0,1,7.5,4.9l9.8,22.8a8.1,8.1,0,0,1-.6,7.7L114,125a48.3,48.3,0,0,0,17,17l13.6-9.1a8.1,8.1,0,0,1,7.7-.6l22.8,9.8a8.2,8.2,0,0,1,4.9,7.5V156A28,28,0,0,1,152.1,184Z" />
+              </svg>
+            </span>
           </a>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-photo-frame">
+            <img src="assets/hero-clinic.webp" alt="Blush dental and aesthetic treatment suite at Enchant Dentistry & Aesthetics in Sanjaynagar" id="hero-photo">
+          </div>
+
+          <!-- Top-right floating glass notification card -->
+          <div class="notif-card notif-card--top" id="notif-top">
+            <div class="notif-float glass-card" data-float-delay="0">
+              <img class="notif-thumb" src="assets/smile-closeup.webp" alt="Natural smile detail">
+              <div>
+                <div class="notif-title">Rated 5.0 on JustDial</div>
+                <div class="notif-meta">73 patient ratings</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom-left floating glass notification card -->
+          <div class="notif-card notif-card--bottom" id="notif-bottom">
+            <div class="notif-float glass-card" data-float-delay="1.5">
+              <img class="notif-thumb" src="assets/reception.webp" alt="Enchant clinic lounge">
+              <div>
+                <div class="notif-title">Now booking</div>
+                <div class="notif-meta">Smile design consults</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span class="scroll-hint-line"></span>
+          <span class="scroll-hint-label">Scroll</span>
         </div>
       </div>
     </section>
 
-    <!-- 7. FOOTER -->
-    <footer class="footer">
-      <p class="footer-brand">Enchant Dentistry &amp; Aesthetics</p>
-      <a class="footer-email" href="mailto:enchantdentistryaesthetics@gmail.com">enchantdentistryaesthetics@gmail.com</a>
-      <p class="footer-credit">Demo website concept by Vitrine Labs</p>
-      <p class="footer-note">This is a design demo. For appointments, call the clinic directly.</p>
-    </footer>
+    <!-- 3. MARQUEE -->
+    <div class="marquee-band" aria-label="Treatments overview">
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <span class="marquee-item">Smile Design &amp; Veneers</span><span class="marquee-dot" aria-hidden="true"></span>
+          <span class="marquee-item">Clear Aligners</span><span class="marquee-dot" aria-hidden="true"></span>
+          <span class="marquee-item">Teeth Whitening</span><span class="marquee-dot" aria-hidden="true"></span>
+          <span class="marquee-item">Dental Implants</span><span class="marquee-dot" aria-hidden="true"></span>
+          <span class="marquee-item">Root Canal Treatment</span><span class="marquee-dot" aria-hidden="true"></span>
+          <span class="marquee-item">Facial Aesthetics</span><span class="marquee-dot" aria-hidden="true"></span>
+        </div>
+        <div class="marquee-track" aria-hidden="true">
+          <span class="marquee-item">Smile Design &amp; Veneers</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Clear Aligners</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Teeth Whitening</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Dental Implants</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Root Canal Treatment</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Facial Aesthetics</span><span class="marquee-dot"></span>
+        </div>
+      </div>
+    </div>
 
+    <!-- 4. PINNED MANIFESTO -->
+    <section class="manifesto" id="manifesto" data-nav-dark="true" aria-labelledby="manifesto-title">
+      <div class="container">
+        <p class="manifesto-eyebrow">THE ENCHANT WAY</p>
+        <h2 class="manifesto-lines voice-display" id="manifesto-title">
+          <span class="manifesto-line">
+            <span class="manifesto-word-mask"><span class="manifesto-word">GENTLE</span></span>
+            <span class="manifesto-word-mask"><span class="manifesto-word">DENTISTRY,</span></span>
+          </span>
+          <span class="manifesto-line">
+            <span class="manifesto-accent-wrap">
+              <span class="manifesto-word-mask">
+                <span class="manifesto-word"><span class="voice-serif">aesthetic</span></span>
+              </span>
+              <!-- Hand-drawn scribble underline stroke (permitted Lando motif) -->
+              <svg class="manifesto-scribble" viewBox="0 0 220 22" preserveAspectRatio="none" aria-hidden="true">
+                <path id="scribble-path" d="M4,15 C58,4 148,4 214,13 C152,15 86,16 32,19" />
+              </svg>
+            </span>
+            <span class="manifesto-word-mask"><span class="manifesto-word">DETAIL.</span></span>
+          </span>
+        </h2>
+        <p class="manifesto-support" id="manifesto-support">
+          A doctor-led clinic where dental science meets aesthetic detail.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. TREATMENTS (staggered converging 2-column grid) -->
+    <section class="treatments" id="treatments" aria-labelledby="treatments-title">
+      <div class="container">
+        <h2 class="section-heading voice-display" id="treatments-title">
+          Treatments for the <span class="voice-serif">smile</span> you picture.
+        </h2>
+
+        <div class="treatments-grid">
+          <div class="treatments-col treatments-col--left" id="treat-col-left">
+            <!-- 1. Smile Design & Veneers -->
+            <article class="treat-card">
+              <div class="treat-media">
+                <img src="assets/treat-smile.webp" alt="Dentist matching porcelain tooth shade guide beside a natural smile">
+                <span class="treat-tab">Smile Design</span>
+              </div>
+              <h3 class="treat-name">Smile Design &amp; Veneers</h3>
+              <p class="treat-desc">A previewed, planned makeover for the smile you picture.</p>
+              <a class="treat-link" href="https://wa.me/919035473228?text=Hi%20Enchant%20Dentistry%20%26%20Aesthetics%2C%20I%20would%20like%20to%20book%20a%20consultation%20for%20Smile%20Design%20%26%20Veneers." target="_blank" rel="noopener noreferrer">
+                <span>Book a consultation</span>
+                <svg width="15" height="15" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="40" y1="128" x2="216" y2="128" />
+                  <polyline points="144 56 216 128 144 200" />
+                </svg>
+              </a>
+            </article>
+
+            <!-- 3. Teeth Whitening -->
+            <article class="treat-card">
+              <div class="treat-media">
+                <img src="assets/treat-whitening.webp" alt="Dental whitening shade guide tabs fanned cleanly in natural light">
+                <span class="treat-tab">Whitening</span>
+              </div>
+              <h3 class="treat-name">Teeth Whitening</h3>
+              <p class="treat-desc">A brighter smile in one sitting, gentle on enamel.</p>
+              <a class="treat-link" href="https://wa.me/919035473228?text=Hi%20Enchant%20Dentistry%20%26%20Aesthetics%2C%20I%20would%20like%20to%20book%20a%20consultation%20for%20Teeth%20Whitening." target="_blank" rel="noopener noreferrer">
+                <span>Book a consultation</span>
+                <svg width="15" height="15" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="40" y1="128" x2="216" y2="128" />
+                  <polyline points="144 56 216 128 144 200" />
+                </svg>
+              </a>
+            </article>
+
+            <!-- 5. Root Canal Treatment -->
+            <article class="treat-card">
+              <div class="treat-media">
+                <img src="assets/treat-rootcanal.webp" alt="Modern dental microscope poised above a blush clinic chair">
+                <span class="treat-tab">Root Canal</span>
+              </div>
+              <h3 class="treat-name">Root Canal Treatment</h3>
+              <p class="treat-desc">Calm, careful relief from tooth pain.</p>
+              <a class="treat-link" href="https://wa.me/919035473228?text=Hi%20Enchant%20Dentistry%20%26%20Aesthetics%2C%20I%20would%20like%20to%20book%20a%20consultation%20for%20Root%20Canal%20Treatment." target="_blank" rel="noopener noreferrer">
+                <span>Book a consultation</span>
+                <svg width="15" height="15" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="40" y1="128" x2="216" y2="128" />
+                  <polyline points="144 56 216 128 144 200" />
+                </svg>
+              </a>
+            </article>
+          </div>
+
+          <div class="treatments-col treatments-col--right" id="treat-col-right">
+            <!-- 2. Clear Aligners -->
+            <article class="treat-card">
+              <div class="treat-media">
+                <img src="assets/treat-aligners.webp" alt="Transparent orthodontic clear aligner held delicately in daylight">
+                <span class="treat-tab">Aligners</span>
+              </div>
+              <h3 class="treat-name">Clear Aligners</h3>
+              <p class="treat-desc">Straighten discreetly, without wires or brackets.</p>
+              <a class="treat-link" href="https://wa.me/919035473228?text=Hi%20Enchant%20Dentistry%20%26%20Aesthetics%2C%20I%20would%20like%20to%20book%20a%20consultation%20for%20Clear%20Aligners." target="_blank" rel="noopener noreferrer">
+                <span>Book a consultation</span>
+                <svg width="15" height="15" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="40" y1="128" x2="216" y2="128" />
+                  <polyline points="144 56 216 128 144 200" />
+                </svg>
+              </a>
+            </article>
+
+            <!-- 4. Dental Implants -->
+            <article class="treat-card">
+              <div class="treat-media">
+                <img src="assets/treat-implants.webp" alt="Precision dental implant and ceramic crown in a stoneware dish">
+                <span class="treat-tab">Implants</span>
+              </div>
+              <h3 class="treat-name">Dental Implants</h3>
+              <p class="treat-desc">Permanent replacements that look and work like your own teeth.</p>
+              <a class="treat-link" href="https://wa.me/919035473228?text=Hi%20Enchant%20Dentistry%20%26%20Aesthetics%2C%20I%20would%20like%20to%20book%20a%20consultation%20for%20Dental%20Implants." target="_blank" rel="noopener noreferrer">
+                <span>Book a consultation</span>
+                <svg width="15" height="15" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="40" y1="128" x2="216" y2="128" />
+                  <polyline points="144 56 216 128 144 200" />
+                </svg>
+              </a>
+            </article>
+
+            <!-- 6. Facial Aesthetics -->
+            <article class="treat-card">
+              <div class="treat-media">
+                <img src="assets/treat-facial.webp" alt="Doctor-led facial aesthetics consultation detail in a serene treatment suite">
+                <span class="treat-tab">Facial Aesthetics</span>
+              </div>
+              <h3 class="treat-name">Facial Aesthetics</h3>
+              <p class="treat-desc">Subtle, natural-looking aesthetic treatments by a doctor.</p>
+              <a class="treat-link" href="https://wa.me/919035473228?text=Hi%20Enchant%20Dentistry%20%26%20Aesthetics%2C%20I%20would%20like%20to%20book%20a%20consultation%20for%20Facial%20Aesthetics." target="_blank" rel="noopener noreferrer">
+                <span>Book a consultation</span>
+                <svg width="15" height="15" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="40" y1="128" x2="216" y2="128" />
+                  <polyline points="144 56 216 128 144 200" />
+                </svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DOCTOR -->
+    <section class="doctor" id="doctor" aria-labelledby="doctor-title">
+      <div class="container">
+        <p class="section-eyebrow">MEET YOUR DOCTOR</p>
+        <h2 class="section-heading voice-display" id="doctor-title">
+          Doctor-led, <span class="voice-serif">detail-obsessed.</span>
+        </h2>
+
+        <div class="doctor-stage">
+          <div class="doctor-photo-frame">
+            <img src="assets/doctor-portrait.webp" alt="Dr. Sanjana B S, Founder of Enchant Dentistry & Aesthetics" id="doctor-photo">
+          </div>
+
+          <div class="doctor-card glass-card" id="doctor-card">
+            <h3 class="doctor-name">Dr. Sanjana B S</h3>
+            <p class="doctor-role">Founder, Enchant Dentistry &amp; Aesthetics</p>
+            <p class="doctor-line">A doctor-led clinic where dental science meets aesthetic detail.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WHY US (Lando fanned rotated cards) -->
+    <section class="why-us" id="why-us" aria-labelledby="why-title">
+      <div class="container">
+        <h2 class="section-heading voice-display" id="why-title">
+          Why patients <span class="voice-serif">choose</span> Enchant.
+        </h2>
+
+        <div class="fan-stage" id="fan-stage">
+          <button type="button" class="fan-card fan-card--1" aria-label="Doctor-led aesthetics — treatments by a qualified doctor, always.">
+            <div class="fan-card-media">
+              <img src="assets/detail-hands.webp" alt="Clinician's gloved hands preparing dental instruments on linen tray">
+            </div>
+            <div class="fan-caption">Doctor-led aesthetics — treatments by a qualified doctor, always.</div>
+          </button>
+
+          <button type="button" class="fan-card fan-card--2" aria-label="Natural results — enhancement that still looks like you.">
+            <div class="fan-card-media">
+              <img src="assets/smile-closeup.webp" alt="Close crop of a natural, healthy smile">
+            </div>
+            <div class="fan-caption">Natural results — enhancement that still looks like you.</div>
+          </button>
+
+          <button type="button" class="fan-card fan-card--3 is-front" aria-label="Rated 5.0 by patients on JustDial.">
+            <div class="fan-card-media">
+              <img src="assets/hero-clinic.webp" alt="Sunlit arched clinic window, eucalyptus ceramic vase, and blush cabinetry">
+            </div>
+            <div class="fan-caption">Rated 5.0 by patients on JustDial.</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. VISIT (#visit) -->
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="container" style="padding-left: 0; padding-right: 0;">
+        <div class="visit-band">
+          <img class="visit-bg" id="visit-photo" src="assets/reception.webp" alt="Enchant Dentistry & Aesthetics reception lounge with curved blush sofa and arched window">
+          <div class="visit-scrim" aria-hidden="true"></div>
+
+          <div class="visit-card glass-card">
+            <h2 class="visit-heading voice-display" id="visit-title">
+              Visit us in <span class="voice-serif">Sanjaynagar</span>
+            </h2>
+            <p class="visit-area">Sanjaynagar, Bengaluru &middot; Dentistry + Aesthetics</p>
+
+            <div class="visit-actions">
+              <a href="tel:+919035473228" class="btn btn-primary btn-block">
+                <span>Call the clinic</span>
+                <span class="btn-chip" aria-hidden="true">
+                  <!-- Phosphor-style Phone glyph -->
+                  <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M222.4,165.1l-47-21a16.1,16.1,0,0,0-15.4,1.3l-25.1,17.2a144.3,144.3,0,0,1-41.5-41.5L110.6,96a16.1,16.1,0,0,0,1.3-15.4l-21-47A16,16,0,0,0,74.2,24,48,48,0,0,0,28,72C28,158.1,97.9,228,184,228a48,48,0,0,0,48-46.2A16,16,0,0,0,222.4,165.1Z" />
+                  </svg>
+                </span>
+              </a>
+
+              <a href="https://wa.me/919035473228?text=Hi%20Enchant%20Dentistry%20%26%20Aesthetics%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-block">
+                <span>Chat on WhatsApp</span>
+                <span class="btn-chip" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M45.4,177A95.9,95.9,0,1,1,79,210.6h0L45.8,220a7.9,7.9,0,0,1-9.8-9.8L45.4,177Z" />
+                    <path d="M152.1,184A79.9,79.9,0,0,1,72,103.9,28,28,0,0,1,100,76h6.4a8.2,8.2,0,0,1,7.5,4.9l9.8,22.8a8.1,8.1,0,0,1-.6,7.7L114,125a48.3,48.3,0,0,0,17,17l13.6-9.1a8.1,8.1,0,0,1,7.7-.6l22.8,9.8a8.2,8.2,0,0,1,4.9,7.5V156A28,28,0,0,1,152.1,184Z" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+            <a class="visit-email" href="mailto:enchantdentistryaesthetics@gmail.com">
+              enchantdentistryaesthetics@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- 8. STICKY BOTTOM BAR (always visible, solid-rod glass) -->
-  <div class="sticky-wrap">
-    <nav class="glass-rod sticky-bar" aria-label="Quick clinic actions">
-      <a href="tel:+919035473228" class="sticky-seg">
-        <!-- Phosphor Phone -->
-        <svg width="17" height="17" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-          <path d="M92.48 124.83a84.35 84.35 0 0 0 38.86 38.68 8 8 0 0 0 7.9-.6l25.05-16.7a8 8 0 0 1 7.6-.69l46.84 20.07a8 8 0 0 1 4.78 8.37A48 48 0 0 1 176 216 136 136 0 0 1 40 80a48 48 0 0 1 42.04-47.51 8 8 0 0 1 8.37 4.78l20.07 46.84a8 8 0 0 1-.66 7.57l-16.72 25.25a8 8 0 0 0-.62 7.9Z" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>Call</span>
-      </a>
+  <!-- 9. FOOTER (dark plum) -->
+  <footer class="site-footer" id="site-footer" data-nav-dark="true">
+    <div class="footer-marquee" aria-hidden="true">
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <span class="marquee-item">Smile Design &amp; Veneers</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Clear Aligners</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Teeth Whitening</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Dental Implants</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Root Canal Treatment</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Facial Aesthetics</span><span class="marquee-dot"></span>
+        </div>
+        <div class="marquee-track">
+          <span class="marquee-item">Smile Design &amp; Veneers</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Clear Aligners</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Teeth Whitening</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Dental Implants</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Root Canal Treatment</span><span class="marquee-dot"></span>
+          <span class="marquee-item">Facial Aesthetics</span><span class="marquee-dot"></span>
+        </div>
+      </div>
+    </div>
 
-      <a href="https://wa.me/919035473228" target="_blank" rel="noopener noreferrer" class="sticky-seg">
-        <!-- Phosphor WhatsappLogo -->
-        <svg width="17" height="17" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-          <path d="M72 104a32 32 0 0 1 32-32l12 28-14 14a76.26 76.26 0 0 0 40 40l14-14 28 12a32 32 0 0 1-32 32A80 80 0 0 1 72 104Z" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M45.37 173.49A96 96 0 1 1 82.51 210.63L42.84 221.7a6 6 0 0 1-7.54-7.54Z" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>WhatsApp</span>
-      </a>
+    <div class="container">
+      <div class="footer-wordmark-wrap">
+        <span class="footer-wordmark">ENCHANT</span>
+        <span class="footer-wordmark-sub">dentistry &amp; aesthetics</span>
+      </div>
 
-      <a href="#visit" class="sticky-seg sticky-seg--book" data-scroll-visit>
-        <!-- Phosphor CalendarCheck -->
-        <svg width="17" height="17" viewBox="0 0 256 256" fill="none" aria-hidden="true">
-          <rect x="40" y="40" width="176" height="176" rx="16" stroke="currentColor" stroke-width="18"/>
-          <path d="M176 24V56M80 24V56M40 88H216M92 152L116 176L164 128" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>Book</span>
-      </a>
-    </nav>
-  </div>
+      <div class="footer-meta">
+        <a class="footer-contact-link" href="tel:+919035473228">+91 90354 73228</a>
+        <a class="footer-contact-link" href="mailto:enchantdentistryaesthetics@gmail.com">enchantdentistryaesthetics@gmail.com</a>
+      </div>
+
+      <div class="footer-legal">
+        <p>Demo website concept by Vitrine Labs</p>
+        <p>This is a design demo. For appointments, call the clinic directly.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. FLOATING GLASS DOCK -->
+  <nav class="dock glass-rod" id="dock" aria-label="Quick contact actions">
+    <a href="tel:+919035473228" class="dock-seg">
+      <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M222.4,165.1l-47-21a16.1,16.1,0,0,0-15.4,1.3l-25.1,17.2a144.3,144.3,0,0,1-41.5-41.5L110.6,96a16.1,16.1,0,0,0,1.3-15.4l-21-47A16,16,0,0,0,74.2,24,48,48,0,0,0,28,72C28,158.1,97.9,228,184,228a48,48,0,0,0,48-46.2A16,16,0,0,0,222.4,165.1Z" />
+      </svg>
+      <span>Call</span>
+    </a>
+
+    <a href="https://wa.me/919035473228?text=Hi%20Enchant%20Dentistry%20%26%20Aesthetics%2C%20I%20would%20like%20to%20book%20a%20visit." target="_blank" rel="noopener noreferrer" class="dock-seg">
+      <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M45.4,177A95.9,95.9,0,1,1,79,210.6h0L45.8,220a7.9,7.9,0,0,1-9.8-9.8L45.4,177Z" />
+        <path d="M152.1,184A79.9,79.9,0,0,1,72,103.9,28,28,0,0,1,100,76h6.4a8.2,8.2,0,0,1,7.5,4.9l9.8,22.8a8.1,8.1,0,0,1-.6,7.7L114,125a48.3,48.3,0,0,0,17,17l13.6-9.1a8.1,8.1,0,0,1,7.7-.6l22.8,9.8a8.2,8.2,0,0,1,4.9,7.5V156A28,28,0,0,1,152.1,184Z" />
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+
+    <a href="#visit" class="dock-book" data-scroll-to="#visit">Book</a>
+  </nav>
+
+  <!-- Local vendor libraries (no CDNs) -->
+  <script src="vendor/lenis.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
 
   <script>
     (function () {
-      // Soft reveal-on-scroll (translateY 12px + fade, 500ms ease-out)
-      const reveals = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
-        );
-        reveals.forEach((el) => observer.observe(el));
-      } else {
-        reveals.forEach((el) => el.classList.add('is-visible'));
+      'use strict';
+
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var loader = document.getElementById('loader');
+      var header = document.getElementById('site-header');
+      var dock = document.getElementById('dock');
+
+      /* ----------------------------------------------------------------------
+         1. BRIEF LOADER WIPE (within 900ms, never blocks if JS fails)
+         ---------------------------------------------------------------------- */
+      if (loader) {
+        if (reducedMotion || typeof window.gsap === 'undefined') {
+          loader.style.display = 'none';
+        } else {
+          loader.classList.add('is-js-controlled');
+          gsap.to(loader, {
+            yPercent: -100,
+            duration: 0.65,
+            delay: 0.22,
+            ease: 'power3.inOut',
+            onComplete: function () {
+              loader.style.display = 'none';
+            }
+          });
+        }
       }
 
-      // Smooth in-page scroll to #visit + brief highlight pulse on the visit card
-      const visitSection = document.getElementById('visit');
-      const visitCard = document.getElementById('visitCard');
-      document.querySelectorAll('[data-scroll-visit]').forEach((link) => {
-        link.addEventListener('click', (e) => {
-          if (!visitSection) return;
-          e.preventDefault();
-          visitSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          if (visitCard) {
-            visitCard.classList.remove('is-highlighted');
-            void visitCard.offsetWidth;
-            visitCard.classList.add('is-highlighted');
-            window.setTimeout(() => visitCard.classList.remove('is-highlighted'), 1600);
+      /* ----------------------------------------------------------------------
+         2. INTERACTIVE WHY-US FAN CARDS & TREATMENT CARD TAP FEEDBACK
+         ---------------------------------------------------------------------- */
+      var fanCards = document.querySelectorAll('.fan-card');
+      fanCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          fanCards.forEach(function (other) {
+            other.classList.remove('is-front');
+          });
+          card.classList.add('is-front');
+          if (!reducedMotion && typeof window.gsap !== 'undefined') {
+            gsap.fromTo(
+              card,
+              { scale: 0.985 },
+              { scale: 1.03, duration: 0.42, ease: 'power2.out', clearProps: 'scale' }
+            );
           }
         });
       });
+
+      var treatCards = document.querySelectorAll('.treat-card');
+      treatCards.forEach(function (card) {
+        card.addEventListener('touchstart', function () {
+          treatCards.forEach(function (other) {
+            if (other !== card) other.classList.remove('is-tapped');
+          });
+          card.classList.add('is-tapped');
+        }, { passive: true });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. LENIS SMOOTH SCROLL + GSAP SCROLLTRIGGER SYNC
+         ---------------------------------------------------------------------- */
+      var lenis = null;
+      if (!reducedMotion && typeof window.Lenis !== 'undefined') {
+        lenis = new Lenis({
+          lerp: 0.09,
+          smoothWheel: true
+        });
+      }
+
+      if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        if (lenis) {
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add(function (time) {
+            lenis.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        }
+      }
+
+      /* Anchor links scroll cleanly via Lenis when available */
+      document.querySelectorAll('[data-scroll-to]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var targetSel = link.getAttribute('data-scroll-to');
+          var targetEl = targetSel ? document.querySelector(targetSel) : null;
+          if (!targetEl) return;
+          e.preventDefault();
+          if (lenis) {
+            lenis.scrollTo(targetEl, { offset: -76 });
+          } else {
+            targetEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+          }
+        });
+      });
+
+      /* Bail out of animated loops and scrubbed motion when reduced-motion is on */
+      if (reducedMotion || typeof window.gsap === 'undefined') {
+        if (typeof window.IntersectionObserver !== 'undefined' && dock) {
+          var visitEl = document.getElementById('visit');
+          if (visitEl) {
+            new IntersectionObserver(function (entries) {
+              var visible = entries[0].isIntersecting;
+              dock.classList.toggle('is-hidden', visible);
+              dock.setAttribute('aria-hidden', visible ? 'true' : 'false');
+            }, { threshold: 0.15 }).observe(visitEl);
+          }
+        }
+        return;
+      }
+
+      /* ----------------------------------------------------------------------
+         4. VANSHIKA LETTER-MORPH HERO HEADLINE
+         ---------------------------------------------------------------------- */
+      var morphEl = document.getElementById('morph-tail');
+      if (morphEl) {
+        var words = ['aesthetics.', 'artistry.', 'you.'];
+        var wordIndex = 0;
+
+        function renderChars(word) {
+          morphEl.innerHTML = '';
+          for (var i = 0; i < word.length; i++) {
+            var span = document.createElement('span');
+            span.className = 'morph-char';
+            span.textContent = word[i] === ' ' ? '\u00A0' : word[i];
+            morphEl.appendChild(span);
+          }
+          return morphEl.querySelectorAll('.morph-char');
+        }
+
+        function cycleWord() {
+          var currentChars = morphEl.querySelectorAll('.morph-char');
+          var nextIdx = (wordIndex + 1) % words.length;
+          var nextWord = words[nextIdx];
+
+          gsap.to(currentChars, {
+            y: '-0.35em',
+            rotationX: 48,
+            opacity: 0,
+            duration: 0.28,
+            stagger: 0.02,
+            ease: 'power2.in',
+            onComplete: function () {
+              wordIndex = nextIdx;
+              var nextChars = renderChars(nextWord);
+              gsap.fromTo(
+                nextChars,
+                { y: '0.35em', rotationX: -55, opacity: 0 },
+                {
+                  y: '0em',
+                  rotationX: 0,
+                  opacity: 1,
+                  duration: 0.48,
+                  stagger: 0.028,
+                  ease: 'power3.out',
+                  onComplete: function () {
+                    gsap.delayedCall(2.8, cycleWord);
+                  }
+                }
+              );
+            }
+          });
+        }
+
+        renderChars(words[0]);
+        gsap.delayedCall(2.8, cycleWord);
+      }
+
+      /* ----------------------------------------------------------------------
+         5. IDLE FLOAT ON HERO NOTIFICATION CARDS (sine yoyo, offset phases)
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('.notif-float').forEach(function (el) {
+        var delay = parseFloat(el.getAttribute('data-float-delay') || '0');
+        gsap.fromTo(
+          el,
+          { y: -6 },
+          {
+            y: 6,
+            duration: 3.2,
+            delay: delay,
+            ease: 'sine.inOut',
+            yoyo: true,
+            repeat: -1
+          }
+        );
+      });
+
+      /* ----------------------------------------------------------------------
+         6. HERO PARALLAX (0.85x ambient backdrop, 1.15->1 photo, ±40px cards)
+         ---------------------------------------------------------------------- */
+      gsap.to('.hero-ambient img', {
+        yPercent: -15,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.7
+        }
+      });
+
+      gsap.fromTo(
+        '#hero-photo',
+        { scale: 1.15, yPercent: -2 },
+        {
+          scale: 1.0,
+          yPercent: 4,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero-stage',
+            start: 'top 85%',
+            end: 'bottom top',
+            scrub: 0.7
+          }
+        }
+      );
+
+      gsap.fromTo(
+        '#notif-top',
+        { y: 24 },
+        {
+          y: -40,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero-stage',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.65
+          }
+        }
+      );
+
+      gsap.fromTo(
+        '#notif-bottom',
+        { y: -24 },
+        {
+          y: 40,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero-stage',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.65
+          }
+        }
+      );
+
+      /* ----------------------------------------------------------------------
+         7. CONTINUOUS SURFACE BACKGROUND INTERPOLATION + HEADER THEME INVERT
+         ---------------------------------------------------------------------- */
+      var rootBody = document.body;
+      var rootHtml = document.documentElement;
+      var marqueeEl = document.querySelector('.marquee-band');
+      var manifestoEl = document.getElementById('manifesto');
+      var treatmentsEl = document.getElementById('treatments');
+      var doctorEl = document.getElementById('doctor');
+      var footerEl = document.getElementById('site-footer');
+
+      var mixBlushToWhite = gsap.utils.interpolate('#F7E8EC', '#FFFFFF');
+      var mixWhiteToPlum = gsap.utils.interpolate('#FFFFFF', '#2A1620');
+      var mixPlumToWhite = gsap.utils.interpolate('#2A1620', '#FFFFFF');
+      var mixWhiteToBlush = gsap.utils.interpolate('#FFFFFF', '#F7E8EC');
+      var mixBlushToPlum = gsap.utils.interpolate('#F7E8EC', '#2A1620');
+
+      function clamp01(v) {
+        return v < 0 ? 0 : (v > 1 ? 1 : v);
+      }
+
+      function zoneProgress(el, startRatio, endRatio) {
+        if (!el) return 0;
+        var vh = window.innerHeight || 844;
+        var top = el.getBoundingClientRect().top;
+        var startPx = vh * startRatio;
+        var endPx = vh * endRatio;
+        return clamp01((startPx - top) / (startPx - endPx));
+      }
+
+      function updateContinuousSurface() {
+        var pMarquee = zoneProgress(marqueeEl, 0.96, 0.55);
+        var pManifesto = zoneProgress(manifestoEl, 0.88, 0.25);
+        var pTreatments = zoneProgress(treatmentsEl, 0.88, 0.25);
+        var pDoctor = zoneProgress(doctorEl, 0.85, 0.30);
+        var pFooter = zoneProgress(footerEl, 0.96, 0.56);
+
+        var bg = '#F7E8EC';
+        if (pFooter > 0) {
+          bg = mixBlushToPlum(pFooter);
+        } else if (pDoctor > 0) {
+          bg = mixWhiteToBlush(pDoctor);
+        } else if (pTreatments > 0) {
+          bg = mixPlumToWhite(pTreatments);
+        } else if (pManifesto > 0) {
+          bg = mixWhiteToPlum(pManifesto);
+        } else if (pMarquee > 0) {
+          bg = mixBlushToWhite(pMarquee);
+        }
+
+        rootBody.style.backgroundColor = bg;
+        rootHtml.style.backgroundColor = bg;
+        return bg;
+      }
+
+      /* Header pill invert whenever background surface is dark or over dark block */
+      function isColorDark(cssColor) {
+        var rgb = gsap.utils.splitColor(cssColor);
+        if (!rgb || rgb.length < 3) return false;
+        var luma = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
+        return luma < 135;
+      }
+
+      function updateHeaderTheme(currentBg) {
+        var isOverDark = isColorDark(currentBg || getComputedStyle(rootBody).backgroundColor);
+        if (!isOverDark) {
+          var darkSections = document.querySelectorAll('[data-nav-dark="true"]');
+          var headerMidY = 42;
+          darkSections.forEach(function (sec) {
+            var rect = sec.getBoundingClientRect();
+            if (rect.top <= headerMidY && rect.bottom >= headerMidY) {
+              isOverDark = true;
+            }
+          });
+        }
+        header.classList.toggle('is-dark', isOverDark);
+      }
+
+      ScrollTrigger.create({
+        start: 0,
+        end: 'max',
+        onUpdate: function () {
+          var bg = updateContinuousSurface();
+          updateHeaderTheme(bg);
+        }
+      });
+      updateHeaderTheme(updateContinuousSurface());
+
+      /* ----------------------------------------------------------------------
+         8. PINNED MANIFESTO SCRUB (word-by-word reveal + scribble stroke draw)
+         ---------------------------------------------------------------------- */
+      var scribblePath = document.getElementById('scribble-path');
+      var scribbleLen = scribblePath ? scribblePath.getTotalLength() : 0;
+      if (scribblePath) {
+        scribblePath.style.strokeDasharray = scribbleLen;
+        scribblePath.style.strokeDashoffset = scribbleLen;
+      }
+
+      var manifestoTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#manifesto',
+          start: 'top top',
+          end: '+=120%',
+          pin: true,
+          scrub: 0.8,
+          anticipatePin: 1
+        }
+      });
+
+      manifestoTl
+        .from('#manifesto .manifesto-eyebrow', {
+          yPercent: 40,
+          opacity: 0,
+          duration: 0.12,
+          ease: 'power2.out'
+        }, 0)
+        .from('#manifesto .manifesto-word', {
+          yPercent: 112,
+          duration: 0.30,
+          stagger: 0.08,
+          ease: 'power3.out'
+        }, 0.06);
+
+      if (scribblePath) {
+        manifestoTl.to(scribblePath, {
+          strokeDashoffset: 0,
+          duration: 0.28,
+          ease: 'power2.inOut'
+        }, 0.44);
+      }
+
+      manifestoTl.from('#manifesto-support', {
+        y: 26,
+        opacity: 0,
+        duration: 0.24,
+        ease: 'power2.out'
+      }, 0.66);
+
+      /* ----------------------------------------------------------------------
+         9. TREATMENTS STAGGERED CONVERGING GRID
+         ---------------------------------------------------------------------- */
+      gsap.fromTo(
+        '#treat-col-right',
+        { y: 0 },
+        {
+          y: -56,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.treatments-grid',
+            start: 'top 80%',
+            end: 'bottom 45%',
+            scrub: 0.8
+          }
+        }
+      );
+
+      /* ----------------------------------------------------------------------
+         10. DOCTOR EDITORIAL PARALLAX
+         ---------------------------------------------------------------------- */
+      gsap.fromTo(
+        '#doctor-photo',
+        { scale: 1.12, yPercent: -3 },
+        {
+          scale: 1.0,
+          yPercent: 3,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.doctor-stage',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.75
+          }
+        }
+      );
+
+      gsap.fromTo(
+        '#doctor-card',
+        { y: 20 },
+        {
+          y: -18,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.doctor-stage',
+            start: 'top 85%',
+            end: 'bottom 20%',
+            scrub: 0.75
+          }
+        }
+      );
+
+      /* ----------------------------------------------------------------------
+         11. WHY US FAN SPREAD (rotated cards fan open scrubbed on scroll)
+         ---------------------------------------------------------------------- */
+      var fanTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#fan-stage',
+          start: 'top 78%',
+          end: 'bottom 88%',
+          scrub: 0.85
+        }
+      });
+
+      fanTl
+        .fromTo(
+          '.fan-card--1',
+          { x: -18, y: 0, rotation: -6 },
+          { x: -24, y: 0, rotation: -4, ease: 'none' },
+          0
+        )
+        .fromTo(
+          '.fan-card--2',
+          { x: 0, y: 40, rotation: 0 },
+          { x: 22, y: 315, rotation: 3.5, ease: 'none' },
+          0
+        )
+        .fromTo(
+          '.fan-card--3',
+          { x: 18, y: 80, rotation: 6 },
+          { x: -18, y: 630, rotation: -3, ease: 'none' },
+          0
+        );
+
+      /* ----------------------------------------------------------------------
+         12. VISIT PHOTO PARALLAX & DOCK VISIBILITY TOGGLE
+         ---------------------------------------------------------------------- */
+      gsap.fromTo(
+        '#visit-photo',
+        { scale: 1.12, yPercent: -3 },
+        {
+          scale: 1.0,
+          yPercent: 3,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.visit-band',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.75
+          }
+        }
+      );
+
+      if (dock) {
+        ScrollTrigger.create({
+          trigger: '#visit',
+          start: 'top 80%',
+          end: 'bottom 15%',
+          onEnter: function () {
+            dock.classList.add('is-hidden');
+            dock.setAttribute('aria-hidden', 'true');
+          },
+          onEnterBack: function () {
+            dock.classList.add('is-hidden');
+            dock.setAttribute('aria-hidden', 'true');
+          },
+          onLeave: function () {
+            dock.classList.remove('is-hidden');
+            dock.setAttribute('aria-hidden', 'false');
+          },
+          onLeaveBack: function () {
+            dock.classList.remove('is-hidden');
+            dock.setAttribute('aria-hidden', 'false');
+          }
+        });
+      }
     })();
   </script>
 </body>
