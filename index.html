@@ -66,21 +66,21 @@
        2. DESIGN TOKENS & BASE RESET
        ========================================================================== */
     :root {
-      --blush: #F7E8EC;
+      --blush: #F6F1E7; /* cream ground (emerald system) */
       --white: #FFFFFF;
-      --ink: #2A2226;
-      --ink-70: rgba(42, 34, 38, 0.70);
-      --ink-55: rgba(42, 34, 38, 0.55);
-      --rose: #C4687A;
-      --rose-dark-ui: #D97A8D;
-      --plum: #2A1620;
-      --rose-tint: #F3D9E0;
+      --ink: #12211B;
+      --ink-70: rgba(18, 33, 27, 0.70);
+      --ink-55: rgba(18, 33, 27, 0.55);
+      --rose: #0E5B43; /* emerald accent */
+      --rose-dark-ui: #D9B36C; /* gold on dark emerald */
+      --plum: #06231B; /* deep emerald flood */
+      --rose-tint: #E7E3D2;
 
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-press: cubic-bezier(0.25, 1, 0.5, 1);
 
-      --btn-shadow: 0 12px 28px rgba(42, 22, 32, 0.18);
-      --card-shadow: 0 24px 52px rgba(42, 22, 32, 0.14);
+      --btn-shadow: 0 12px 28px rgba(6, 35, 27, 0.18);
+      --card-shadow: 0 24px 52px rgba(6, 35, 27, 0.14);
       --container-max: 520px;
     }
 
@@ -202,14 +202,14 @@
         180deg,
         rgba(255, 255, 255, 0.72) 0%,
         rgba(255, 255, 255, 0.52) 56%,
-        rgba(247, 232, 236, 0.46) 100%
+        rgba(246, 241, 231, 0.46) 100%
       );
       backdrop-filter: blur(18px) saturate(1.38);
       -webkit-backdrop-filter: blur(18px) saturate(1.38);
       box-shadow:
         inset 0 2px 3px rgba(255, 255, 255, 0.92),
-        inset 0 -7px 14px rgba(42, 22, 32, 0.08),
-        0 14px 34px rgba(42, 22, 32, 0.12);
+        inset 0 -7px 14px rgba(6, 35, 27, 0.08),
+        0 14px 34px rgba(6, 35, 27, 0.12);
     }
 
     .glass-card {
@@ -217,14 +217,14 @@
         180deg,
         rgba(255, 255, 255, 0.84) 0%,
         rgba(255, 255, 255, 0.68) 65%,
-        rgba(247, 232, 236, 0.62) 100%
+        rgba(246, 241, 231, 0.62) 100%
       );
       backdrop-filter: blur(16px) saturate(1.3);
       -webkit-backdrop-filter: blur(16px) saturate(1.3);
       box-shadow:
         inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
-        inset 0 -8px 16px rgba(42, 22, 32, 0.06),
-        0 16px 36px rgba(42, 22, 32, 0.14);
+        inset 0 -8px 16px rgba(6, 35, 27, 0.06),
+        0 16px 36px rgba(6, 35, 27, 0.14);
     }
 
     /* ==========================================================================
@@ -298,7 +298,7 @@
       color: var(--ink);
       box-shadow:
         inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
-        inset 0 -5px 10px rgba(42, 22, 32, 0.05),
+        inset 0 -5px 10px rgba(6, 35, 27, 0.05),
         var(--btn-shadow);
     }
 
@@ -334,7 +334,7 @@
       padding: 0 5px 0 16px;
       gap: 8px;
       font-size: 14px;
-      box-shadow: 0 8px 20px rgba(42, 22, 32, 0.16);
+      box-shadow: 0 8px 20px rgba(6, 35, 27, 0.16);
     }
 
     .btn-header .btn-chip {
@@ -463,18 +463,18 @@
       line-height: 1.15;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(42, 34, 38, 0.56);
+      color: rgba(18, 33, 27, 0.56);
       white-space: nowrap;
       transition: color 360ms var(--ease-out);
     }
 
-    /* Dark inversion when scrolled over dark plum Manifesto / Footer */
+    /* Dark inversion when scrolled over deep emerald Manifesto / Footer */
     .site-header.is-dark {
       background: linear-gradient(
         180deg,
-        rgba(64, 35, 49, 0.82) 0%,
-        rgba(42, 22, 32, 0.72) 60%,
-        rgba(28, 12, 20, 0.78) 100%
+        rgba(14, 72, 54, 0.82) 0%,
+        rgba(6, 35, 27, 0.72) 60%,
+        rgba(4, 26, 20, 0.78) 100%
       );
       box-shadow:
         inset 0 1.5px 2px rgba(255, 255, 255, 0.22),
@@ -487,7 +487,7 @@
     }
 
     .site-header.is-dark .brand-sub {
-      color: rgba(247, 232, 236, 0.68);
+      color: rgba(246, 241, 231, 0.68);
     }
 
     .site-header.is-dark .btn-header {
@@ -522,17 +522,17 @@
       will-change: transform;
     }
 
-    /* Soft blush wash blending ambient photography smoothly into the ground */
+    /* Soft cream wash blending ambient photography smoothly into the ground */
     .hero-ambient::after {
       content: '';
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(247, 232, 236, 0.42) 0%,
-        rgba(247, 232, 236, 0.68) 58%,
-        rgba(247, 232, 236, 0.98) 95%,
-        rgba(247, 232, 236, 1) 100%
+        rgba(246, 241, 231, 0.42) 0%,
+        rgba(246, 241, 231, 0.68) 58%,
+        rgba(246, 241, 231, 0.98) 95%,
+        rgba(246, 241, 231, 1) 100%
       );
     }
 
@@ -685,7 +685,7 @@
     .scroll-hint-line {
       width: 1px;
       height: 28px;
-      background-color: rgba(42, 34, 38, 0.30);
+      background-color: rgba(18, 33, 27, 0.30);
     }
 
     .scroll-hint-label {
@@ -733,7 +733,7 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background-color: var(--rose);
+      background-color: #C9A24B;
       flex-shrink: 0;
     }
 
@@ -747,7 +747,7 @@
     }
 
     /* ==========================================================================
-       9. SECTION 4: PINNED MANIFESTO (Lando dark plum surface)
+       9. SECTION 4: PINNED MANIFESTO (Lando deep emerald surface)
        ========================================================================== */
     .manifesto {
       position: relative;
@@ -815,7 +815,7 @@
 
     .manifesto-scribble path {
       fill: none;
-      stroke: var(--rose);
+      stroke: var(--rose-dark-ui);
       stroke-width: 3.2;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -825,7 +825,7 @@
       margin-top: 30px;
       font-size: 17px;
       line-height: 1.55;
-      color: rgba(247, 232, 236, 0.84);
+      color: rgba(246, 241, 231, 0.84);
       max-width: 34ch;
       will-change: transform, opacity;
     }
@@ -867,7 +867,7 @@
       aspect-ratio: 4 / 5;
       overflow: hidden;
       background-color: var(--blush);
-      box-shadow: 0 16px 36px rgba(42, 22, 32, 0.08);
+      box-shadow: 0 16px 36px rgba(6, 35, 27, 0.08);
     }
 
     .treat-media img {
@@ -1048,7 +1048,7 @@
       margin-left: -114px;
       border-radius: 26px;
       overflow: hidden;
-      box-shadow: 0 22px 48px rgba(42, 22, 32, 0.16);
+      box-shadow: 0 22px 48px rgba(6, 35, 27, 0.16);
       background-color: var(--white);
       text-align: left;
       padding: 0;
@@ -1087,7 +1087,7 @@
     }
 
     .fan-card--3 .fan-card-media img {
-      /* Frame clinic corner (arched window, eucalyptus vase, sunlit blush cabinetry) */
+      /* Frame clinic corner (arched window, eucalyptus vase, sunlit emerald cabinetry) */
       object-position: 28% 44%;
     }
 
@@ -1103,7 +1103,7 @@
 
     .fan-card.is-front {
       z-index: 30 !important;
-      box-shadow: 0 30px 64px rgba(42, 22, 32, 0.24);
+      box-shadow: 0 30px 64px rgba(6, 35, 27, 0.24);
     }
 
     .fan-card.is-front .fan-card-media img {
@@ -1147,9 +1147,9 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(42, 22, 32, 0.02) 0%,
-        rgba(42, 22, 32, 0.14) 55%,
-        rgba(42, 22, 32, 0.34) 100%
+        rgba(6, 35, 27, 0.02) 0%,
+        rgba(6, 35, 27, 0.14) 55%,
+        rgba(6, 35, 27, 0.34) 100%
       );
       pointer-events: none;
     }
@@ -1195,7 +1195,7 @@
     }
 
     /* ==========================================================================
-       14. SECTION 9: FOOTER (dark plum, giant wordmark, low-opacity marquee)
+       14. SECTION 9: FOOTER (deep emerald, giant wordmark, low-opacity marquee)
        ========================================================================== */
     .site-footer {
       position: relative;
@@ -1275,7 +1275,7 @@
       text-align: center;
       font-size: 12px;
       line-height: 1.5;
-      color: rgba(247, 232, 236, 0.56);
+      color: rgba(246, 241, 231, 0.56);
     }
 
     /* ==========================================================================
@@ -1328,7 +1328,7 @@
     }
 
     .dock-seg:hover {
-      background-color: rgba(42, 22, 32, 0.05);
+      background-color: rgba(6, 35, 27, 0.05);
     }
 
     .dock-book {
@@ -1342,13 +1342,93 @@
       font-size: 16px;
       font-weight: 700;
       letter-spacing: 0.01em;
-      box-shadow: 0 8px 20px rgba(42, 22, 32, 0.20);
+      box-shadow: 0 8px 20px rgba(6, 35, 27, 0.20);
       transition: transform 160ms var(--ease-press), background-color 220ms var(--ease-out);
       -webkit-tap-highlight-color: transparent;
     }
 
     .dock-book:active {
       transform: scale(0.97);
+    }
+
+
+    /* ==========================================================================
+       16b. LAPTOP / DESKTOP OPTIMISATION (same sections + animations, wide layout)
+       ========================================================================== */
+    @media (min-width: 768px) {
+      :root { --container-max: 760px; }
+      .container { padding-left: 32px; padding-right: 32px; }
+      .site-header { max-width: 720px; }
+      .hero-headline { font-size: clamp(52px, 8vw, 64px); }
+      .hero-headline .morph-tail { font-size: clamp(62px, 9.5vw, 78px); }
+      .treatments-grid { gap: 28px; }
+      .visit-band { margin: 0 32px; }
+    }
+
+    @media (min-width: 1024px) {
+      :root { --container-max: 1240px; }
+      .container { padding-left: 48px; padding-right: 48px; }
+      .site-header { max-width: 1180px; width: calc(100% - 64px); height: 68px; top: 18px; padding: 0 12px 0 18px; }
+      .brand-name { font-size: 19px; }
+      .dock { display: none; }
+      .site-footer { padding-bottom: 64px; }
+
+      /* Hero: text left, photo stage right */
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        column-gap: 64px;
+        align-items: center;
+        padding-top: 150px;
+        padding-bottom: 72px;
+        min-height: 100svh;
+      }
+      .trust-chip { grid-column: 1; justify-self: start; }
+      .hero-headline { grid-column: 1; font-size: clamp(64px, 5.6vw, 88px); }
+      .hero-headline .morph-tail { font-size: clamp(76px, 6.6vw, 104px); }
+      .hero-subline { grid-column: 1; font-size: 18px; max-width: 44ch; }
+      .hero-actions { grid-column: 1; }
+      .hero-stage { grid-column: 2; grid-row: 1 / span 5; margin-top: 0; }
+      .hero-photo-frame { aspect-ratio: 4 / 5; max-height: 76svh; width: 100%; }
+      .notif-card--top { right: -18px; }
+      .notif-card--bottom { left: -18px; }
+      .scroll-hint { grid-column: 1 / -1; margin-top: 40px; }
+
+      .marquee-item { font-size: 18px; padding: 0 26px; }
+
+      .manifesto { padding: 120px 0; }
+      .manifesto-lines { font-size: clamp(72px, 7.2vw, 112px); }
+      .manifesto-support { font-size: 19px; max-width: 46ch; }
+
+      .section-heading { font-size: clamp(52px, 4.6vw, 72px); max-width: 16ch; }
+      .treatments { padding: 120px 0 140px; }
+      .treatments-grid { gap: 56px; margin-top: 56px; }
+      .treatments-col { gap: 64px; }
+      .treat-name { font-size: 21px; }
+      .treat-desc { font-size: 16px; max-width: 38ch; }
+
+      .doctor { padding: 80px 0 120px; }
+      .doctor-stage { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: end; margin-top: 48px; }
+      .doctor-photo-frame { aspect-ratio: 3 / 4; max-height: 78svh; }
+      .doctor-card { margin: 0 0 48px -120px; padding: 32px; }
+      .doctor-name { font-size: 26px; }
+      .doctor-line { font-size: 17px; }
+
+      .why-us { padding: 60px 0 120px; }
+      .fan-stage { height: 1120px; margin-top: 48px; }
+      .fan-card { width: 330px; margin-left: -165px; }
+      .fan-caption { font-size: 15px; padding: 16px 18px 18px; }
+
+      .visit { padding: 24px 0 120px; }
+      .visit-band { margin: 0 48px; min-height: 680px; padding: 260px 40px 40px; }
+      .visit-card { max-width: 560px; padding: 36px 36px 30px; }
+      .visit-heading { font-size: 56px; }
+      .visit-actions { flex-direction: row; }
+      .visit-actions .btn-block { flex: 1; }
+
+      .footer-wordmark { font-size: clamp(96px, 11vw, 168px); }
+      .footer-wordmark-sub { font-size: 44px; }
+      .footer-meta { flex-direction: row; justify-content: center; gap: 32px; }
     }
 
     /* ==========================================================================
@@ -1501,7 +1581,7 @@
 
         <div class="hero-stage">
           <div class="hero-photo-frame">
-            <img src="assets/hero-clinic.webp" alt="Blush dental and aesthetic treatment suite at Enchant Dentistry & Aesthetics in Sanjaynagar" id="hero-photo">
+            <img src="assets/hero-clinic.webp" alt="Emerald dental and aesthetic treatment suite at Enchant Dentistry & Aesthetics in Sanjaynagar" id="hero-photo">
           </div>
 
           <!-- Top-right floating glass notification card -->
@@ -1630,7 +1710,7 @@
             <!-- 5. Root Canal Treatment -->
             <article class="treat-card">
               <div class="treat-media">
-                <img src="assets/treat-rootcanal.webp" alt="Modern dental microscope poised above a blush clinic chair">
+                <img src="assets/treat-rootcanal.webp" alt="Modern dental microscope poised above a emerald clinic chair">
                 <span class="treat-tab">Root Canal</span>
               </div>
               <h3 class="treat-name">Root Canal Treatment</h3>
@@ -1747,7 +1827,7 @@
 
           <button type="button" class="fan-card fan-card--3 is-front" aria-label="Rated 5.0 by patients on JustDial.">
             <div class="fan-card-media">
-              <img src="assets/hero-clinic.webp" alt="Sunlit arched clinic window, eucalyptus ceramic vase, and blush cabinetry">
+              <img src="assets/hero-clinic.webp" alt="Sunlit arched clinic window, eucalyptus ceramic vase, and emerald cabinetry">
             </div>
             <div class="fan-caption">Rated 5.0 by patients on JustDial.</div>
           </button>
@@ -1759,7 +1839,7 @@
     <section class="visit" id="visit" aria-labelledby="visit-title">
       <div class="container" style="padding-left: 0; padding-right: 0;">
         <div class="visit-band">
-          <img class="visit-bg" id="visit-photo" src="assets/reception.webp" alt="Enchant Dentistry & Aesthetics reception lounge with curved blush sofa and arched window">
+          <img class="visit-bg" id="visit-photo" src="assets/reception.webp" alt="Enchant Dentistry & Aesthetics reception lounge with curved emerald sofa and arched window">
           <div class="visit-scrim" aria-hidden="true"></div>
 
           <div class="visit-card glass-card">
@@ -1799,7 +1879,7 @@
     </section>
   </main>
 
-  <!-- 9. FOOTER (dark plum) -->
+  <!-- 9. FOOTER (deep emerald) -->
   <footer class="site-footer" id="site-footer" data-nav-dark="true">
     <div class="footer-marquee" aria-hidden="true">
       <div class="marquee-viewport">
@@ -2124,11 +2204,11 @@
       var doctorEl = document.getElementById('doctor');
       var footerEl = document.getElementById('site-footer');
 
-      var mixBlushToWhite = gsap.utils.interpolate('#F7E8EC', '#FFFFFF');
-      var mixWhiteToPlum = gsap.utils.interpolate('#FFFFFF', '#2A1620');
-      var mixPlumToWhite = gsap.utils.interpolate('#2A1620', '#FFFFFF');
-      var mixWhiteToBlush = gsap.utils.interpolate('#FFFFFF', '#F7E8EC');
-      var mixBlushToPlum = gsap.utils.interpolate('#F7E8EC', '#2A1620');
+      var mixBlushToWhite = gsap.utils.interpolate('#F6F1E7', '#FFFFFF');
+      var mixWhiteToPlum = gsap.utils.interpolate('#FFFFFF', '#06231B');
+      var mixPlumToWhite = gsap.utils.interpolate('#06231B', '#FFFFFF');
+      var mixWhiteToBlush = gsap.utils.interpolate('#FFFFFF', '#F6F1E7');
+      var mixBlushToPlum = gsap.utils.interpolate('#F6F1E7', '#06231B');
 
       function clamp01(v) {
         return v < 0 ? 0 : (v > 1 ? 1 : v);
@@ -2150,7 +2230,7 @@
         var pDoctor = zoneProgress(doctorEl, 0.85, 0.30);
         var pFooter = zoneProgress(footerEl, 0.96, 0.56);
 
-        var bg = '#F7E8EC';
+        var bg = '#F6F1E7';
         if (pFooter > 0) {
           bg = mixBlushToPlum(pFooter);
         } else if (pDoctor > 0) {
