@@ -1489,7 +1489,7 @@
     .hero-headline { color: var(--cream); }
     .hero-headline .morph-tail { color: var(--gold); }
     .hero-subline { color: rgba(246,241,231,0.88); }
-    .hero-stage { margin-top: 26px; height: 196px; }
+    .hero-stage { margin-top: 26px; height: 238px; }
     .hero-photo-frame { display: none; }
     .notif-card--top { top: 0; right: 0; }
     .notif-card--bottom { bottom: 0; left: 0; }
@@ -1502,7 +1502,7 @@
       aspect-ratio: 3 / 4.1;
       box-shadow: none;
     }
-    .treat-tab { bottom: auto; top: 44px; background-color: var(--gold); color: var(--deep); }
+    .treat-tab { bottom: auto; top: 64px; left: 12px; background-color: var(--gold); color: var(--deep); }
     .treat-card:hover .treat-tab,
     .treat-card:focus-within .treat-tab,
     .treat-card.is-tapped .treat-tab { background-color: var(--deep); color: var(--gold); }
@@ -1526,6 +1526,7 @@
     .doctor-card { margin-top: -92px; }
 
     /* Fan: photo fills the card, caption layers over the scene */
+    .fan-stage { height: 1160px; }
     .fan-card { border-radius: 999px 999px 28px 28px; }
     .fan-card-media { aspect-ratio: 3 / 4.2; }
     .fan-caption {
@@ -1538,6 +1539,7 @@
 
     /* Visit: full-bleed scene, no inset frame */
     .visit { padding-bottom: 0; }
+    .visit .container { max-width: none; }
     .visit-band {
       margin: 0;
       border-radius: 0;
@@ -1554,15 +1556,16 @@
       .notif-card--top { right: 8px; top: 10%; }
       .notif-card--bottom { left: -32px; bottom: 12%; }
       .doctor-photo-frame {
-        width: calc(100% + 96px);
-        margin-left: -96px;
+        width: calc(100% + 48px);
+        margin-left: -48px;
         aspect-ratio: auto;
         height: 88svh;
-        border-radius: 0 999px 0 0;
+        border-radius: 0 280px 0 0;
       }
       .doctor-card { margin: 0 0 64px -160px; }
       .visit-band { margin: 0; min-height: 100svh; padding: 320px 64px 64px; }
-      .fan-card-media { aspect-ratio: 3 / 4.2; }
+       .fan-card-media { aspect-ratio: 3 / 4.2; }
+      .fan-stage { height: 1240px; }
     }
 
     /* ==========================================================================
